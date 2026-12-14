@@ -1,0 +1,61 @@
+{
+  "name": "spelltip-skills",
+  "owner": {
+    "name": "SpellTip",
+    "url": "https://github.com/SpellTip"
+  },
+  "metadata": {
+    "description": "Executable UI, UX, visual style, game feel, and frontend architecture craft skills (39 skills with zero-dependency CLI generators and static auditors).",
+    "version": "1.0.0",
+    "homepage": "https://spelltip.com"
+  },
+  "plugins": [
+    {
+      "name": "spelltip",
+      "description": "Complete SpellTip craft suite: 1 master router/auditor + 38 specialized executable skills synced 1:1 with spelltip.com.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/spelltip",
+        "./skills/squircle",
+        "./skills/concentric-border-radius",
+        "./skills/optical-alignment",
+        "./skills/tabular-numerals",
+        "./skills/specular-rim-lighting",
+        "./skills/bayer-dithering",
+        "./skills/bento-grid",
+        "./skills/spotlight-border",
+        "./skills/metaballs",
+        "./skills/thin-film-interference",
+        "./skills/progressive-blur",
+        "./skills/safe-triangle-submenu",
+        "./skills/hysteresis",
+        "./skills/rubber-banding",
+        "./skills/touch-target-expansion",
+        "./skills/optimistic-ui",
+        "./skills/undo-over-confirm",
+        "./skills/magnetic-button",
+        "./skills/spring-overshoot",
+        "./skills/toast-stacking",
+        "./skills/coyote-time",
+        "./skills/hitstop",
+        "./skills/impact-frame",
+        "./skills/squash-and-stretch",
+        "./skills/anticipation",
+        "./skills/jump-buffering",
+        "./skills/variable-jump-height",
+        "./skills/corner-correction",
+        "./skills/camera-dead-zone",
+        "./skills/sprite-stacking",
+        "./skills/unidirectional-data-flow",
+        "./skills/url-as-state",
+        "./skills/neo-brutalism",
+        "./skills/swiss-style",
+        "./skills/editorial-layout",
+        "./skills/retro-terminal",
+        "./skills/glassmorphism",
+        "./skills/liquid-glass"
+      ]
+    }
+  ]
+}

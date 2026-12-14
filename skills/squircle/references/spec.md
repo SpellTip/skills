@@ -1,0 +1,50 @@
+# Squircle (超椭圆圆角) — Reference Specification
+
+- **Canonical Slug**: `squircle`
+- **Spell No.**: `#217`
+- **Chapter**: CH. I · Visual Craft (视觉工艺)
+- **Aliases**: 超椭圆圆角 · スーパー楕円
+- **Interactive Sandbox (EN)**: https://spelltip.com/en/spell/squircle
+- **Interactive Sandbox (ZH)**: https://spelltip.com/zh/spell/squircle
+- **Live Markdown API**: https://spelltip.com/api/spells/squircle.md
+
+## Core Insight
+
+Stop asking AI for “softer corners”—Apple’s seamless icon shape is called a Squircle.
+
+> 中文要点：别再跟 AI 说“圆角柔和一点”——苹果图标圆润不生硬的秘密，叫 Squircle。
+
+## Symptom Prompt vs. Exact Engineering Spec
+
+### Vague Prompt (Before)
+
+> Make these app icon rounded corners look smooth like iOS icons instead of regular CSS border-radius.
+> 把图标圆角做成苹果 iOS 那种丝滑过渡的方圆形，别像普通圆角硬拼上去。
+
+### Canonical Prompt Spec (After)
+
+```text
+Replace standard circular border-radius with a G2-continuous Squircle silhouette: use a quartic superellipse (|x/a|^4.5 + |y/b|^4.5 = 1) or iOS continuous-corner SVG clip-path (with CSS corner-shape: squircle progressive enhancement) so curvature ramps smoothly from 0 along straight edges into the corner with zero tangent kink, preserving concentric inner radii (rInner = rOuter - padding).
+```
+
+## Behavioral Diff (CAST: OFF -> ON)
+
+- **Test Scenario**: Slide a tangent ruler around the top-right corner of the icon and read curvature in the loupe.
+- **CAST: OFF (Default Failure)**: Where straight edge meets circular arc, curvature jumps instantaneously from zero to a fixed constant.
+- **CAST: ON (With Squircle)**: A quartic superellipse eases gradually from flat edge into corner; overlaying the dashed circular arc reveals the smoother bend.
+
+## Engineering Notes
+
+Standard CSS `border-radius` glues a quarter-circle straight onto a flat line — curvature jumps instantaneously from `0` to `1/r` at the tangent point, creating a subtle visual "kink" that shines out on app icons and specular borders. A **Squircle** (quartic superellipse or iOS continuous corner) ramps curvature smoothly from zero so edges flow seamlessly into corners.
+
+### Engineering Mechanics
+
+1. Parameterize the contour using a **superellipse** `|x / a|^n + |y / b|^n = 1` (with exponent `n ≈ 4–5`) or Apple's continuous corner cubic-Bézier smoothing (`smoothing ≈ 0.6`) where straight sides ease into the bend earlier than circular arcs.
+2. Achieve `G2` curvature continuity so specular highlights and tangent rulers glide around the corner without an instantaneous jump from flat (`κ = 0`) to constant arc (`κ = 1/r`).
+3. Use native CSS `corner-shape: squircle` (where supported) with an SVG `clip-path` / precomputed Bézier path fallback for universal crispness on icons, avatars, and cards.
+4. Maintain concentric nesting when placing squircles inside squircles by matching corner smoothing and offsetting inner radius by `padding` (`r_inner = max(0, r_outer - padding)`).
+
+## Symptom Triggers & Multilingual Aliases
+
+- **EN**: superellipse, ios continuous corners, smooth rounded corners, corner smoothing, curvature continuity, app icon shape
+- **ZH**: 超椭圆圆角、图标圆角像接上去、方形转弯太突然、苹果圆角、连续曲率圆角、超椭圆

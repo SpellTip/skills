@@ -1,0 +1,166 @@
+# SpellTip Skills — Executable Engineering Craft Skills for AI Coding Agents
+
+> **Name the effect once, compute the exact math, and ship on the first try.**
+>
+> **中文简介**：[SpellTip](https://spelltip.com/zh) 官方 Agent Skills 仓库。面向 **Claude Code、Cursor、Codex、Antigravity、OpenCode、Gemini CLI** 等 AI 编程助手，收录 **38 个独立可安装的专业工程与设计技能 + 1 个总控路由与代码体检技能（共 39 个 Skills）**。每个 Skill 不只是提示词，而是内置**零依赖可执行的 Node.js 脚本**（超椭圆路径/SVG 滤镜/弹簧物理求解/游戏运动学公式/薄膜干涉光学谱/静态代码体检等），让 AI 直接算准参数并产出生产级代码。
+
+[![Website](https://img.shields.io/badge/Website-spelltip.com-D4A359?style=flat-square&logoColor=141413)](https://spelltip.com)
+[![Skills](https://img.shields.io/badge/Agent_Skills-39_Executable-141413?style=flat-square)](./skills)
+[![Chrome Extension](https://img.shields.io/badge/Chrome-New_Tab_Extension-4285F4?style=flat-square)](https://chromewebstore.google.com/detail/jbhojlimdiecloljnneefejbpolhnpoi)
+[![X](https://img.shields.io/badge/X-@spelltip-000000?style=flat-square)](https://x.com/spelltip)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
+
+---
+
+## Quick Install
+
+Install the full suite or pick individual craft skills with the [Agent Skills CLI](https://skills.sh):
+
+```bash
+# Install all 39 skills (master router + 38 specialized craft skills)
+npx skills add SpellTip/skills
+
+# Install only the master router + codebase craft auditor
+npx skills add SpellTip/skills --skill spelltip
+
+# Install specific skills on demand
+npx skills add SpellTip/skills --skill squircle --skill progressive-blur --skill spring-overshoot
+```
+
+Or load the lightweight progressive-disclosure web index directly:
+- Skill file: `https://spelltip.com/skill.md`
+- Agent Skills Discovery JSON: `https://spelltip.com/.well-known/agent-skills/index.json`
+- Full LLMs Corpus: `https://spelltip.com/llms-full.txt`
+
+---
+
+## Why Executable Skills Instead of Plain Prompts?
+
+Prompt-only skills still leave LLMs hand-guessing superellipse paths, SVG displacement filters, exponential blur stops, spring damping ratios ($\zeta$), optical thin-film wavelengths, or platformer jump kinematics ($v_0 = 2H/t_{apex}$).
+
+Every skill in `SpellTip/skills` follows the open [Agent Skills specification](https://agentskills.io) and ships:
+
+1. **`SKILL.md`** — Trigger conditions, non-negotiable engineering invariants, common pitfalls, and verification checklists.
+2. **`scripts/*.mjs`** — Zero-dependency Node.js 18+ CLI generators, physics/geometry solvers, and static codebase auditors (all support `--help` and `--json`).
+3. **`references/spec.md`** — Full engineering notes, `CAST: OFF -> ON` behavioral diffs, multilingual aliases (EN / ZH / JA), and direct links to live interactive sandboxes on [spelltip.com](https://spelltip.com).
+
+### Example CLI Outputs
+
+```bash
+# 1. Diagnose a vague prompt in English or Chinese
+node skills/spelltip/scripts/lookup.mjs "二级菜单斜着滑容易误关"
+
+# 2. Audit an existing frontend repo for missing tabular-nums, confirm(), small touch targets
+node skills/spelltip/scripts/audit.mjs ./src
+
+# 3. Generate an iOS Squircle CSS + SVG mask fallback
+node skills/squircle/scripts/generate.mjs --exponent 4.4 --radius 32 --format css
+
+# 4. Simulate a damped spring and emit pure CSS linear() + ASCII curve
+node skills/spring-overshoot/scripts/generate.mjs --stiffness 260 --damping 16 --format ascii
+
+# 5. Solve exact platformer jump velocity & asymmetric gravity analytically
+node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-height 48 --time-to-apex 0.36
+```
+
+---
+
+## Complete Skill Catalog (39 Skills)
+
+### Master Router & Auditor (1)
+
+| Skill | Role | Executable Scripts |
+| :--- | :--- | :--- |
+| [`spelltip`](./skills/spelltip/SKILL.md) | **Master Craft Router & Static Auditor** | `scripts/lookup.mjs` (EN/ZH/JA symptom search) · `scripts/audit.mjs` (codebase polish scanner) |
+
+### CH. I · Visual Craft · 视觉工艺 (11)
+
+| Skill | Term | Executable Capability | Interactive Sandbox |
+| :--- | :--- | :--- | :--- |
+| [`squircle`](./skills/squircle/SKILL.md) | **Squircle**<br/><sub>超椭圆圆角</sub> | Computes exact superellipse (|x/a|^n + |y/b|^n = 1) SVG paths, native CSS corner-shape rules, and universal @supports SVG mask fallbacks. | [Live Demo](https://spelltip.com/en/spell/squircle) |
+| [`concentric-border-radius`](./skills/concentric-border-radius/SKILL.md) | **Concentric Border Radius**<br/><sub>同心圆角</sub> | Computes multi-level concentric border-radius tokens (R_inner = max(0, R_outer - padding)) and scans stylesheets for mismatched nested radii. | [Live Demo](https://spelltip.com/en/spell/concentric-border-radius) |
+| [`optical-alignment`](./skills/optical-alignment/SKILL.md) | **Optical Alignment**<br/><sub>视觉居中</sub> | Computes exact optical vs. geometric centroid offsets for play triangles, chevrons, circular overshoot, and icon/cap-height alignment. | [Live Demo](https://spelltip.com/en/spell/optical-alignment) |
+| [`tabular-numerals`](./skills/tabular-numerals/SKILL.md) | **Tabular Numerals**<br/><sub>等宽数字</sub> | Scans CSS/TSX codebases for live counters, prices, timers, and KPI tables missing tabular-nums, and generates cross-browser CSS/Tailwind utilities. | [Live Demo](https://spelltip.com/en/spell/tabular-numerals) |
+| [`specular-rim-lighting`](./skills/specular-rim-lighting/SKILL.md) | **Specular Rim Lighting**<br/><sub>倒角高光</sub> | Generates physically directional top-edge specular highlight + masked 1px gradient hairline borders for dark and light elevated cards. | [Live Demo](https://spelltip.com/en/spell/specular-rim-lighting) |
+| [`bayer-dithering`](./skills/bayer-dithering/SKILL.md) | **Bayer Dithering**<br/><sub>拜耳有序抖动</sub> | Recursively generates normalized 2×2, 4×4, or 8×8 Bayer threshold matrices plus ready-to-use SVG patterns, Canvas 2D TypeScript helpers, and GLSL fragment shaders. | [Live Demo](https://spelltip.com/en/spell/bayer-dithering) |
+| [`bento-grid`](./skills/bento-grid/SKILL.md) | **Bento Grid**<br/><sub>便当盒网格</sub> | Generates responsive, concentric-radius Bento Grid layouts with asymmetrical span hierarchy, container queries, and clean mobile collapse. | [Live Demo](https://spelltip.com/en/spell/bento-grid) |
+| [`spotlight-border`](./skills/spotlight-border/SKILL.md) | **Spotlight Border**<br/><sub>光标聚光边框</sub> | Generates a GPU-composited cursor-tracked radial spotlight border with shared group proximity glow, rAF throttling, and reduced-motion/touch guards. | [Live Demo](https://spelltip.com/en/spell/spotlight-border) |
+| [`metaballs`](./skills/metaballs/SKILL.md) | **Metaballs**<br/><sub>融球液桥</sub> | Generates calibrated SVG gooey filters (feGaussianBlur + feColorMatrix alpha threshold) plus polynomial smooth-min (smin) SDF code for Canvas/GLSL. | [Live Demo](https://spelltip.com/en/spell/metaballs) |
+| [`thin-film-interference`](./skills/thin-film-interference/SKILL.md) | **Thin-Film Interference**<br/><sub>薄膜干涉</sub> | Solves physical thin-film optical path difference (Δ = 2·n·d·cosθ) across viewing angles to emit authentic iridescent foil CSS gradients and GLSL spectral shaders. | [Live Demo](https://spelltip.com/en/spell/thin-film-interference) |
+| [`progressive-blur`](./skills/progressive-blur/SKILL.md) | **Progressive Blur**<br/><sub>渐进式模糊</sub> | Generates multi-layer staggered mask-image + exponential backdrop-filter blur ramps (0px -> maxBlur) for top/bottom/left/right scroll edges with zero hard seam. | [Live Demo](https://spelltip.com/en/spell/progressive-blur) |
+
+### CH. II · Interaction Craft · 交互工艺 (9)
+
+| Skill | Term | Executable Capability | Interactive Sandbox |
+| :--- | :--- | :--- | :--- |
+| [`safe-triangle-submenu`](./skills/safe-triangle-submenu/SKILL.md) | **Safe Triangle Submenu**<br/><sub>安全三角子菜单</sub> | Generates point-in-triangle cross-product submenu grace corridors (with live coordinate tester) so diagonal cursor travel never closes nested menus. | [Live Demo](https://spelltip.com/en/spell/safe-triangle-submenu) |
+| [`hysteresis`](./skills/hysteresis/SKILL.md) | **Hysteresis**<br/><sub>迟滞双阈值</sub> | Generates dual-threshold hysteresis state machines (distinct enter vs. exit dead-band) and simulates noisy input traces directly in the terminal. | [Live Demo](https://spelltip.com/en/spell/hysteresis) |
+| [`rubber-banding`](./skills/rubber-banding/SKILL.md) | **Rubber-Banding**<br/><sub>阻尼回弹</sub> | Implements Apple iOS asymptotic overscroll resistance f(x, d, c) = (x·d·c)/(d + c·x) + inverse solver, displacement table, and TS/React helper. | [Live Demo](https://spelltip.com/en/spell/rubber-banding) |
+| [`touch-target-expansion`](./skills/touch-target-expansion/SKILL.md) | **Touch Target Expansion**<br/><sub>触控热区扩展</sub> | Scans TSX/CSS codebases for undersized icon buttons (< 44px) and generates zero-layout-shift ::after hit-slop CSS and React Native hitSlop helpers. | [Live Demo](https://spelltip.com/en/spell/touch-target-expansion) |
+| [`optimistic-ui`](./skills/optimistic-ui/SKILL.md) | **Optimistic UI**<br/><sub>乐观更新</sub> | Generates race-safe optimistic mutation controllers with snapshot rollback, monotonic sequence guards, and failure recovery notifications. | [Live Demo](https://spelltip.com/en/spell/optimistic-ui) |
+| [`undo-over-confirm`](./skills/undo-over-confirm/SKILL.md) | **Undo over Confirm**<br/><sub>撤销优于确认</sub> | Scans codebases for blocking window.confirm() interruptions and generates a deferred-commit Undo queue with Cmd/Ctrl+Z and beforeunload flush. | [Live Demo](https://spelltip.com/en/spell/undo-over-confirm) |
+| [`magnetic-button`](./skills/magnetic-button/SKILL.md) | **Magnetic Cursor**<br/><sub>磁吸按钮</sub> | Generates dual-layer magnetic pull + damped spring return controllers (outer container + inner label parallax) gated cleanly for fine pointers and reduced motion. | [Live Demo](https://spelltip.com/en/spell/magnetic-button) |
+| [`spring-overshoot`](./skills/spring-overshoot/SKILL.md) | **Spring Physics**<br/><sub>弹簧物理</sub> | Simulates a real damped harmonic oscillator (stiffness/damping/mass) to compute ζ, overshoot %, settle time, Motion config, pure CSS linear() curves, and an ASCII curve plot. | [Live Demo](https://spelltip.com/en/spell/spring-overshoot) |
+| [`toast-stacking`](./skills/toast-stacking/SKILL.md) | **Toast Stacking**<br/><sub>深度堆叠通知</sub> | Computes exact 3D depth-scaled toast stack transforms (translateY, scale, opacity, z-index) and hover-expansion CSS + aria-live markup. | [Live Demo](https://spelltip.com/en/spell/toast-stacking) |
+
+### CH. III · Game Feel · 游戏手感 (10)
+
+| Skill | Term | Executable Capability | Interactive Sandbox |
+| :--- | :--- | :--- | :--- |
+| [`coyote-time`](./skills/coyote-time/SKILL.md) | **Coyote Time**<br/><sub>土狼时间</sub> | Converts coyote-time grace windows between ms and frames and generates double-jump-safe Coyote Time controllers for TypeScript, Unity C#, and Godot GDScript. | [Live Demo](https://spelltip.com/en/spell/coyote-time) |
+| [`hitstop`](./skills/hitstop/SKILL.md) | **Hitstop**<br/><sub>顿帧</sub> | Calibrates combat impact hitstop freeze budgets (light/medium/heavy/parry) and generates unscaled-time micro-shake freeze controllers for TS, Unity, and Godot. | [Live Demo](https://spelltip.com/en/spell/hitstop) |
+| [`impact-frame`](./skills/impact-frame/SKILL.md) | **Impact Frame**<br/><sub>冲击帧</sub> | Plans 1–3 frame high-contrast monochrome/inverted Impact Frame flashes synced inside Hitstop windows with photosensitivity cooldown guards. | [Live Demo](https://spelltip.com/en/spell/impact-frame) |
+| [`squash-and-stretch`](./skills/squash-and-stretch/SKILL.md) | **Squash & Stretch**<br/><sub>挤压与拉伸</sub> | Solves exact constant-volume/area Squash & Stretch transforms (sx·sy = 1 in 2D, sx·sy·sz = 1 in 3D) anchored at the contact pivot. | [Live Demo](https://spelltip.com/en/spell/squash-and-stretch) |
+| [`anticipation`](./skills/anticipation/SKILL.md) | **Anticipation**<br/><sub>蓄力预备</sub> | Computes exact 3-phase action frame budgets (Anticipation -> Action -> Follow-Through) with telegraph displacement and cancel-window state machines. | [Live Demo](https://spelltip.com/en/spell/anticipation) |
+| [`jump-buffering`](./skills/jump-buffering/SKILL.md) | **Jump Buffering**<br/><sub>跳跃预输入</sub> | Generates a unified Jump Buffer + Coyote Time dual-timer platformer jump resolver for TypeScript, Unity C#, and Godot GDScript. | [Live Demo](https://spelltip.com/en/spell/jump-buffering) |
+| [`variable-jump-height`](./skills/variable-jump-height/SKILL.md) | **Variable Jump Height**<br/><sub>可变跳高</sub> | Analytically solves exact jump launch velocity (v0), base gravity (g), low-jump cut gravity, and crisp fall gravity from designer-friendly maxHeight / minHeight / timeToApex. | [Live Demo](https://spelltip.com/en/spell/variable-jump-height) |
+| [`corner-correction`](./skills/corner-correction/SKILL.md) | **Corner Correction**<br/><sub>边角修正</sub> | Computes outer/inner ceiling probe ray offsets and generates pixel-stepped lateral Corner Correction nudge solvers that preserve upward jump momentum. | [Live Demo](https://spelltip.com/en/spell/corner-correction) |
+| [`camera-dead-zone`](./skills/camera-dead-zone/SKILL.md) | **Camera Dead Zone**<br/><sub>镜头死区</sub> | Generates 2D platformer Camera Dead-Zone + directional look-ahead + framerate-independent exponential smoothing (1 - exp(-λ·dt)) for TS, Unity, and Godot. | [Live Demo](https://spelltip.com/en/spell/camera-dead-zone) |
+| [`sprite-stacking`](./skills/sprite-stacking/SKILL.md) | **Sprite Stacking**<br/><sub>精灵堆叠</sub> | Generates a complete Canvas 2D pseudo-3D Sprite Stacking renderer (vertical layer offset + per-slice rotation + nearest-neighbor crispness) and starter SVG slice sheets. | [Live Demo](https://spelltip.com/en/spell/sprite-stacking) |
+
+### CH. IV · Architecture · 前端架构 (2)
+
+| Skill | Term | Executable Capability | Interactive Sandbox |
+| :--- | :--- | :--- | :--- |
+| [`unidirectional-data-flow`](./skills/unidirectional-data-flow/SKILL.md) | **Unidirectional Data Flow**<br/><sub>单向数据流</sub> | Audits React/TS codebases for bidirectional useEffect state-sync loops and scaffolds strict Action -> Pure Reducer -> Derived Selectors modules. | [Live Demo](https://spelltip.com/en/spell/unidirectional-data-flow) |
+| [`url-as-state`](./skills/url-as-state/SKILL.md) | **URL as State**<br/><sub>URL 即状态</sub> | Compiles a concise field schema into a type-safe URLSearchParams parser/serializer with default-omission, validation, and pushState/replaceState policies. | [Live Demo](https://spelltip.com/en/spell/url-as-state) |
+
+### CH. V · Visual Styles · 视觉风格 (6)
+
+| Skill | Term | Executable Capability | Interactive Sandbox |
+| :--- | :--- | :--- | :--- |
+| [`neo-brutalism`](./skills/neo-brutalism/SKILL.md) | **Neo-Brutalism**<br/><sub>新粗野主义</sub> | Generates crisp 0px-blur Neo-Brutalism CSS tokens, press-translation button states, and verifies WCAG AA contrast ratios mathematically. | [Live Demo](https://spelltip.com/en/spell/neo-brutalism) |
+| [`swiss-style`](./skills/swiss-style/SKILL.md) | **Swiss Style**<br/><sub>瑞士国际主义</sub> | Computes a mathematical International Typographic Style modular type scale, baseline-snapped line heights, and asymmetrical 12-column hairline grid tokens. | [Live Demo](https://spelltip.com/en/spell/swiss-style) |
+| [`editorial-layout`](./skills/editorial-layout/SKILL.md) | **Editorial**<br/><sub>杂志排版风</sub> | Computes print-monograph reading measure (58–70ch), high-contrast serif/mono scale, drop-cap geometry, and generous reading margins in paper or dark obsidian themes. | [Live Demo](https://spelltip.com/en/spell/editorial-layout) |
+| [`retro-terminal`](./skills/retro-terminal/SKILL.md) | **Retro Terminal**<br/><sub>复古终端</sub> | Generates authentic phosphor CRT palettes (amber P3, green P1, ice phosphor), GPU-cheap scanline overlays, bloom glows, and reduced-motion flicker guards. | [Live Demo](https://spelltip.com/en/spell/retro-terminal) |
+| [`glassmorphism`](./skills/glassmorphism/SKILL.md) | **Glassmorphism**<br/><sub>毛玻璃拟态</sub> | Generates calibrated frosted Glassmorphism CSS (directional translucent gradient + backdrop-filter blur/saturate + top specular rim + @supports fallback). | [Live Demo](https://spelltip.com/en/spell/glassmorphism) |
+| [`liquid-glass`](./skills/liquid-glass/SKILL.md) | **Liquid Glass**<br/><sub>液态玻璃</sub> | Generates optical Liquid Glass CSS + SVG feTurbulence/feDisplacementMap refraction filters + Fresnel dual-rim specular highlights with automatic Safari/Firefox fallback. | [Live Demo](https://spelltip.com/en/spell/liquid-glass) |
+
+---
+
+## Repository Structure
+
+```text
+SpellTip/skills/
+├── README.md
+├── LICENSE
+├── catalog.json                         # Machine-readable manifest of all skills & scripts
+├── .claude-plugin/
+│   └── marketplace.json                 # Claude Code plugin marketplace manifest
+└── skills/
+    ├── spelltip/                        # Master router + multilingual lookup + codebase auditor
+    ├── squircle/                        # SKILL.md + scripts/generate.mjs + references/spec.md
+    ├── progressive-blur/
+    ├── spring-overshoot/
+    └── ... (38 total specialized skills, 1:1 synced with spelltip.com)
+```
+
+---
+
+## Sync & Maintenance
+
+This repository is deterministically generated and verified from the canonical [SpellTip](https://spelltip.com) spell registry. Every release executes an automated smoke test across every single bundled `scripts/*.mjs` CLI before publishing.
+
+- Interactive Web Catalog: [spelltip.com](https://spelltip.com) · [中文版](https://spelltip.com/zh)
+- Chrome New Tab Extension: [Chrome Web Store](https://chromewebstore.google.com/detail/jbhojlimdiecloljnneefejbpolhnpoi)
+- Follow updates on X: [@spelltip](https://x.com/spelltip)

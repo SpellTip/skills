@@ -1,0 +1,99 @@
+---
+name: spelltip
+description: "Master engineering craft router and codebase auditor for UI, UX, visual styles, game feel, and frontend architecture (38 executable SpellTip skills). Use when a user describes visual polish, interaction bugs, platformer feel, or aesthetic styles vaguely in English, Chinese, or Japanese, or asks for a UI/UX craft review."
+license: MIT
+compatibility: "Requires Node.js 18+ to run bundled zero-dependency lookup, audit, and per-spell generator scripts."
+metadata:
+  author: SpellTip
+  skills_count: "38"
+  website: "https://spelltip.com"
+  repository: "https://github.com/SpellTip/skills"
+---
+
+# SpellTip — Master Engineering Craft Router & Auditor
+
+Stop guessing CSS math, spring curves, SVG filters, or platformer kinematics by hand. This umbrella skill routes vague UI, UX, visual style, architecture, and game-feel descriptions to **38 specialized sibling skills**, each backed by a zero-dependency executable CLI generator or static auditor.
+
+## Progressive Workflow
+
+1. **Diagnose a vague request** (supports EN / ZH / JA symptom queries):
+
+```bash
+node scripts/lookup.mjs "softer iOS rounded corners"
+node scripts/lookup.mjs "二级菜单斜着移动容易误关"
+node scripts/lookup.mjs "platformer jump feels unforgiving"
+```
+
+2. **Audit an existing codebase** for high-leverage craft polish opportunities:
+
+```bash
+node scripts/audit.mjs ./src
+node scripts/audit.mjs ./src --json
+```
+
+3. **Execute the matched sibling skill**:
+   - Open `../<slug>/SKILL.md` for exact engineering invariants and pitfalls.
+   - Run `node ../<slug>/scripts/generate.mjs --help` (or `audit-and-generate.mjs`) to emit deterministic CSS, SVG filters, physics solvers, game-engine controllers, or audit reports.
+   - Or fetch live Markdown specs on demand from `https://spelltip.com/api/spells/<slug>.md`.
+
+## Specialized Sibling Skills (38)
+
+### CH. I · Visual Craft (视觉工艺)
+
+- `squircle` — **Squircle** (超椭圆圆角): Computes exact superellipse (|x/a|^n + |y/b|^n = 1) SVG paths, native CSS corner-shape rules, and universal @supports SVG mask fallbacks.
+- `concentric-border-radius` — **Concentric Border Radius** (同心圆角): Computes multi-level concentric border-radius tokens (R_inner = max(0, R_outer - padding)) and scans stylesheets for mismatched nested radii.
+- `optical-alignment` — **Optical Alignment** (视觉居中): Computes exact optical vs. geometric centroid offsets for play triangles, chevrons, circular overshoot, and icon/cap-height alignment.
+- `tabular-numerals` — **Tabular Numerals** (等宽数字): Scans CSS/TSX codebases for live counters, prices, timers, and KPI tables missing tabular-nums, and generates cross-browser CSS/Tailwind utilities.
+- `specular-rim-lighting` — **Specular Rim Lighting** (倒角高光): Generates physically directional top-edge specular highlight + masked 1px gradient hairline borders for dark and light elevated cards.
+- `bayer-dithering` — **Bayer Dithering** (拜耳有序抖动): Recursively generates normalized 2×2, 4×4, or 8×8 Bayer threshold matrices plus ready-to-use SVG patterns, Canvas 2D TypeScript helpers, and GLSL fragment shaders.
+- `bento-grid` — **Bento Grid** (便当盒网格): Generates responsive, concentric-radius Bento Grid layouts with asymmetrical span hierarchy, container queries, and clean mobile collapse.
+- `spotlight-border` — **Spotlight Border** (光标聚光边框): Generates a GPU-composited cursor-tracked radial spotlight border with shared group proximity glow, rAF throttling, and reduced-motion/touch guards.
+- `metaballs` — **Metaballs** (融球液桥): Generates calibrated SVG gooey filters (feGaussianBlur + feColorMatrix alpha threshold) plus polynomial smooth-min (smin) SDF code for Canvas/GLSL.
+- `thin-film-interference` — **Thin-Film Interference** (薄膜干涉): Solves physical thin-film optical path difference (Δ = 2·n·d·cosθ) across viewing angles to emit authentic iridescent foil CSS gradients and GLSL spectral shaders.
+- `progressive-blur` — **Progressive Blur** (渐进式模糊): Generates multi-layer staggered mask-image + exponential backdrop-filter blur ramps (0px -> maxBlur) for top/bottom/left/right scroll edges with zero hard seam.
+
+### CH. II · Interaction Craft (交互工艺)
+
+- `safe-triangle-submenu` — **Safe Triangle Submenu** (安全三角子菜单): Generates point-in-triangle cross-product submenu grace corridors (with live coordinate tester) so diagonal cursor travel never closes nested menus.
+- `hysteresis` — **Hysteresis** (迟滞双阈值): Generates dual-threshold hysteresis state machines (distinct enter vs. exit dead-band) and simulates noisy input traces directly in the terminal.
+- `rubber-banding` — **Rubber-Banding** (阻尼回弹): Implements Apple iOS asymptotic overscroll resistance f(x, d, c) = (x·d·c)/(d + c·x) + inverse solver, displacement table, and TS/React helper.
+- `touch-target-expansion` — **Touch Target Expansion** (触控热区扩展): Scans TSX/CSS codebases for undersized icon buttons (< 44px) and generates zero-layout-shift ::after hit-slop CSS and React Native hitSlop helpers.
+- `optimistic-ui` — **Optimistic UI** (乐观更新): Generates race-safe optimistic mutation controllers with snapshot rollback, monotonic sequence guards, and failure recovery notifications.
+- `undo-over-confirm` — **Undo over Confirm** (撤销优于确认): Scans codebases for blocking window.confirm() interruptions and generates a deferred-commit Undo queue with Cmd/Ctrl+Z and beforeunload flush.
+- `magnetic-button` — **Magnetic Cursor** (磁吸按钮): Generates dual-layer magnetic pull + damped spring return controllers (outer container + inner label parallax) gated cleanly for fine pointers and reduced motion.
+- `spring-overshoot` — **Spring Physics** (弹簧物理): Simulates a real damped harmonic oscillator (stiffness/damping/mass) to compute ζ, overshoot %, settle time, Motion config, pure CSS linear() curves, and an ASCII curve plot.
+- `toast-stacking` — **Toast Stacking** (深度堆叠通知): Computes exact 3D depth-scaled toast stack transforms (translateY, scale, opacity, z-index) and hover-expansion CSS + aria-live markup.
+
+### CH. III · Game Feel (游戏手感)
+
+- `coyote-time` — **Coyote Time** (土狼时间): Converts coyote-time grace windows between ms and frames and generates double-jump-safe Coyote Time controllers for TypeScript, Unity C#, and Godot GDScript.
+- `hitstop` — **Hitstop** (顿帧): Calibrates combat impact hitstop freeze budgets (light/medium/heavy/parry) and generates unscaled-time micro-shake freeze controllers for TS, Unity, and Godot.
+- `impact-frame` — **Impact Frame** (冲击帧): Plans 1–3 frame high-contrast monochrome/inverted Impact Frame flashes synced inside Hitstop windows with photosensitivity cooldown guards.
+- `squash-and-stretch` — **Squash & Stretch** (挤压与拉伸): Solves exact constant-volume/area Squash & Stretch transforms (sx·sy = 1 in 2D, sx·sy·sz = 1 in 3D) anchored at the contact pivot.
+- `anticipation` — **Anticipation** (蓄力预备): Computes exact 3-phase action frame budgets (Anticipation -> Action -> Follow-Through) with telegraph displacement and cancel-window state machines.
+- `jump-buffering` — **Jump Buffering** (跳跃预输入): Generates a unified Jump Buffer + Coyote Time dual-timer platformer jump resolver for TypeScript, Unity C#, and Godot GDScript.
+- `variable-jump-height` — **Variable Jump Height** (可变跳高): Analytically solves exact jump launch velocity (v0), base gravity (g), low-jump cut gravity, and crisp fall gravity from designer-friendly maxHeight / minHeight / timeToApex.
+- `corner-correction` — **Corner Correction** (边角修正): Computes outer/inner ceiling probe ray offsets and generates pixel-stepped lateral Corner Correction nudge solvers that preserve upward jump momentum.
+- `camera-dead-zone` — **Camera Dead Zone** (镜头死区): Generates 2D platformer Camera Dead-Zone + directional look-ahead + framerate-independent exponential smoothing (1 - exp(-λ·dt)) for TS, Unity, and Godot.
+- `sprite-stacking` — **Sprite Stacking** (精灵堆叠): Generates a complete Canvas 2D pseudo-3D Sprite Stacking renderer (vertical layer offset + per-slice rotation + nearest-neighbor crispness) and starter SVG slice sheets.
+
+### CH. IV · Architecture (前端架构)
+
+- `unidirectional-data-flow` — **Unidirectional Data Flow** (单向数据流): Audits React/TS codebases for bidirectional useEffect state-sync loops and scaffolds strict Action -> Pure Reducer -> Derived Selectors modules.
+- `url-as-state` — **URL as State** (URL 即状态): Compiles a concise field schema into a type-safe URLSearchParams parser/serializer with default-omission, validation, and pushState/replaceState policies.
+
+### CH. V · Visual Styles (视觉风格)
+
+- `neo-brutalism` — **Neo-Brutalism** (新粗野主义): Generates crisp 0px-blur Neo-Brutalism CSS tokens, press-translation button states, and verifies WCAG AA contrast ratios mathematically.
+- `swiss-style` — **Swiss Style** (瑞士国际主义): Computes a mathematical International Typographic Style modular type scale, baseline-snapped line heights, and asymmetrical 12-column hairline grid tokens.
+- `editorial-layout` — **Editorial** (杂志排版风): Computes print-monograph reading measure (58–70ch), high-contrast serif/mono scale, drop-cap geometry, and generous reading margins in paper or dark obsidian themes.
+- `retro-terminal` — **Retro Terminal** (复古终端): Generates authentic phosphor CRT palettes (amber P3, green P1, ice phosphor), GPU-cheap scanline overlays, bloom glows, and reduced-motion flicker guards.
+- `glassmorphism` — **Glassmorphism** (毛玻璃拟态): Generates calibrated frosted Glassmorphism CSS (directional translucent gradient + backdrop-filter blur/saturate + top specular rim + @supports fallback).
+- `liquid-glass` — **Liquid Glass** (液态玻璃): Generates optical Liquid Glass CSS + SVG feTurbulence/feDisplacementMap refraction filters + Fresnel dual-rim specular highlights with automatic Safari/Firefox fallback.
+
+## Live Ecosystem Links
+
+- Interactive Demos (10 languages): https://spelltip.com
+- Full Skills Repo: https://github.com/SpellTip/skills
+- Chrome New Tab Extension: https://chromewebstore.google.com/detail/jbhojlimdiecloljnneefejbpolhnpoi
+- Live LLMs Index: https://spelltip.com/llms.txt
