@@ -2,7 +2,7 @@
 
 > **Name the effect once, compute the exact math, and ship on the first try.**
 >
-> **中文简介**：[SpellTip](https://spelltip.com/zh) 官方 Agent Skills 仓库。面向 **Claude Code、Cursor、Codex、Antigravity、OpenCode、Gemini CLI** 等 AI 编程助手，收录 **38 个独立可安装的专业工程与设计技能 + 1 个总控路由与代码体检技能（共 39 个 Skills）**。每个 Skill 不只是提示词，而是内置**零依赖可执行的 Node.js 脚本**（超椭圆路径/SVG 滤镜/弹簧物理求解/游戏运动学公式/薄膜干涉光学谱/静态代码体检等），让 AI 直接算准参数并产出生产级代码。
+> **中文简介**：[SpellTip](https://spelltip.com/zh) 官方 Agent Skills 仓库。遵循开放的 Agent Skills 规范，面向各类 AI 编程 Agent 与命令行助手，收录 **38 个独立可安装的专业工程与设计技能 + 1 个总控路由与代码体检技能（共 39 个 Skills）**。每个 Skill 不只是提示词，而是内置**零依赖可执行的 Node.js 脚本**（超椭圆路径/SVG 滤镜/弹簧物理求解/游戏运动学公式/薄膜干涉光学谱/静态代码体检等），让 AI 直接算准参数并产出生产级代码。
 
 [![Website](https://img.shields.io/badge/Website-spelltip.com-D4A359?style=flat-square&logoColor=141413)](https://spelltip.com)
 [![Skills](https://img.shields.io/badge/Agent_Skills-39_Executable-141413?style=flat-square)](./skills)
@@ -146,7 +146,7 @@ SpellTip/skills/
 ├── LICENSE
 ├── catalog.json                         # Machine-readable manifest of all skills & scripts
 ├── .claude-plugin/
-│   └── marketplace.json                 # Claude Code plugin marketplace manifest
+│   └── marketplace.json                 # Optional plugin marketplace manifest
 └── skills/
     ├── spelltip/                        # Master router + multilingual lookup + codebase auditor
     ├── squircle/                        # SKILL.md + scripts/generate.mjs + references/spec.md
