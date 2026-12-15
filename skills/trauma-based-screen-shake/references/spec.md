@@ -29,9 +29,9 @@ Implement Trauma-Based Screen Shake on the world camera: store trauma clamped in
 
 ## Behavioral Diff (CAST: OFF -> ON)
 
-- **Test Scenario**: Trigger a Light hit (+0.28), then rapidly stack two Heavy explosions (+0.75) while watching the HUD and envelope wave.
-- **CAST: OFF (Default Failure)**: Fixed-timer Math.random() shakes identically for weak and heavy hits, jitters harshly, and snaps dead when the timer expires.
-- **CAST: ON (With Trauma-Based Screen Shake)**: Linear trauma decay mapped through T² × smooth 1D Perlin noise scales dynamically across light, heavy, and stacked hits with a silky tail and motionless HUD.
+- **Test Scenario**: Tap for a light sky-bolt (+0.34), then detonate the rune keg or stack heavy meteors (+0.76) while watching the locked pixel HUD and seismograph.
+- **CAST: OFF (Default Failure)**: Fixed-timer Math.random() shakes identically for tiny bolts and massive meteors with 0° roll, jitters the HUD with the world, and snaps dead abruptly.
+- **CAST: ON (With Trauma-Based Screen Shake)**: Linear trauma decay mapped through T² × 2-octave 1D Perlin noise scales smoothly from light tremors to rolling ±3° quakes with a silky tail and rock-steady HUD.
 
 ## Engineering Notes
 
