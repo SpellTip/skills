@@ -5,14 +5,14 @@
     "url": "https://github.com/SpellTip"
   },
   "metadata": {
-    "description": "Executable UI, UX, visual style, game feel, and frontend architecture craft skills (39 skills with zero-dependency CLI generators and static auditors).",
+    "description": "Executable UI, UX, visual style, game feel, and frontend architecture craft skills (47 skills with zero-dependency CLI generators and static auditors).",
     "version": "1.0.0",
     "homepage": "https://spelltip.com"
   },
   "plugins": [
     {
       "name": "spelltip",
-      "description": "Complete SpellTip craft suite: 1 master router/auditor + 38 specialized executable skills synced 1:1 with spelltip.com.",
+      "description": "Complete SpellTip craft suite: 1 master router/auditor + 46 specialized executable skills synced 1:1 with spelltip.com.",
       "source": "./",
       "strict": false,
       "skills": [
@@ -28,6 +28,10 @@
         "./skills/metaballs",
         "./skills/thin-film-interference",
         "./skills/progressive-blur",
+        "./skills/oklch",
+        "./skills/text-wrap-balance",
+        "./skills/film-grain",
+        "./skills/floyd-steinberg-dithering",
         "./skills/safe-triangle-submenu",
         "./skills/hysteresis",
         "./skills/rubber-banding",
@@ -37,6 +41,8 @@
         "./skills/magnetic-button",
         "./skills/spring-overshoot",
         "./skills/toast-stacking",
+        "./skills/stick-to-bottom-scroll",
+        "./skills/streaming-markdown-stabilizer",
         "./skills/coyote-time",
         "./skills/hitstop",
         "./skills/impact-frame",
@@ -47,6 +53,8 @@
         "./skills/corner-correction",
         "./skills/camera-dead-zone",
         "./skills/sprite-stacking",
+        "./skills/frame-rate-independent-damping",
+        "./skills/trauma-based-screen-shake",
         "./skills/unidirectional-data-flow",
         "./skills/url-as-state",
         "./skills/neo-brutalism",
