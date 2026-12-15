@@ -1,18 +1,18 @@
 ---
 name: spelltip
-description: "Master engineering craft router and codebase auditor for UI, UX, visual styles, game feel, and frontend architecture (46 executable SpellTip skills). Use when a user describes visual polish, interaction bugs, platformer feel, or aesthetic styles vaguely in English, Chinese, or Japanese, or asks for a UI/UX craft review."
+description: "Master engineering craft router and codebase auditor for UI, UX, visual styles, game feel, and frontend architecture (47 executable SpellTip skills). Use when a user describes visual polish, interaction bugs, platformer feel, or aesthetic styles vaguely in English, Chinese, or Japanese, or asks for a UI/UX craft review."
 license: MIT
 compatibility: "Requires Node.js 18+ to run bundled zero-dependency lookup, audit, and per-spell generator scripts."
 metadata:
   author: SpellTip
-  skills_count: "46"
+  skills_count: "47"
   website: "https://spelltip.com"
   repository: "https://github.com/SpellTip/skills"
 ---
 
 # SpellTip — Master Engineering Craft Router & Auditor
 
-Stop guessing CSS math, spring curves, SVG filters, or platformer kinematics by hand. This umbrella skill routes vague UI, UX, visual style, architecture, and game-feel descriptions to **46 specialized sibling skills**, each backed by a zero-dependency executable CLI generator or static auditor.
+Stop guessing CSS math, spring curves, SVG filters, or platformer kinematics by hand. This umbrella skill routes vague UI, UX, visual style, architecture, and game-feel descriptions to **47 specialized sibling skills**, each backed by a zero-dependency executable CLI generator or static auditor.
 
 ## Progressive Workflow
 
@@ -36,7 +36,7 @@ node scripts/audit.mjs ./src --json
    - Run `node ../<slug>/scripts/generate.mjs --help` (or `audit-and-generate.mjs`) to emit deterministic CSS, SVG filters, physics solvers, game-engine controllers, or audit reports.
    - Or fetch live Markdown specs on demand from `https://spelltip.com/api/spells/<slug>.md`.
 
-## Specialized Sibling Skills (46)
+## Specialized Sibling Skills (47)
 
 ### CH. I · Visual Craft (视觉工艺)
 
@@ -84,6 +84,7 @@ node scripts/audit.mjs ./src --json
 - `sprite-stacking` — **Sprite Stacking** (精灵堆叠): Generates a complete Canvas 2D pseudo-3D Sprite Stacking renderer (vertical layer offset + per-slice rotation + nearest-neighbor crispness) and starter SVG slice sheets.
 - `frame-rate-independent-damping` — **Frame-Rate-Independent Damping** (帧率无关指数阻尼): Solves exact frame-rate-independent exponential decay constants (λ = ln(2) / halfLife), compares 30/60/120/144 FPS step factors, and exports TS / Unity C# / Godot.
 - `trauma-based-screen-shake` — **Trauma-Based Screen Shake** (创伤值震屏): Computes Trauma^2 / Trauma^3 camera shake decay curves and exports smooth 1D Perlin noise screen shake implementations for TS, Unity C#, and Godot.
+- `particle-burst` — **Particle Burst** (粒子迸发): Calibrates zero-GC fixed-capacity ring-buffer particle pools and generates surface-normal directional burst emitters with exponential drag and gravity for TS, Unity C#, and Godot.
 
 ### CH. IV · Architecture (前端架构)
 

@@ -2,10 +2,10 @@
 
 > **Name the effect once, compute the exact math, and ship on the first try.**
 >
-> **中文简介**：[SpellTip](https://spelltip.com/zh) 官方 Agent Skills 仓库。遵循开放的 Agent Skills 规范，面向各类 AI 编程 Agent 与命令行助手，收录 **46 个独立可安装的专业工程与设计技能 + 1 个总控路由与代码体检技能（共 47 个 Skills）**。每个 Skill 不只是提示词，而是内置**零依赖可执行的 Node.js 脚本**（超椭圆路径/SVG 滤镜/弹簧物理求解/游戏运动学公式/薄膜干涉光学谱/静态代码体检等），让 AI 直接算准参数并产出生产级代码。
+> **中文简介**：[SpellTip](https://spelltip.com/zh) 官方 Agent Skills 仓库。遵循开放的 Agent Skills 规范，面向各类 AI 编程 Agent 与命令行助手，收录 **47 个独立可安装的专业工程与设计技能 + 1 个总控路由与代码体检技能（共 48 个 Skills）**。每个 Skill 不只是提示词，而是内置**零依赖可执行的 Node.js 脚本**（超椭圆路径/SVG 滤镜/弹簧物理求解/游戏运动学公式/薄膜干涉光学谱/静态代码体检等），让 AI 直接算准参数并产出生产级代码。
 
 [![Website](https://img.shields.io/badge/Website-spelltip.com-D4A359?style=flat-square&logoColor=141413)](https://spelltip.com)
-[![Skills](https://img.shields.io/badge/Agent_Skills-47_Executable-141413?style=flat-square)](./skills)
+[![Skills](https://img.shields.io/badge/Agent_Skills-48_Executable-141413?style=flat-square)](./skills)
 [![Chrome Extension](https://img.shields.io/badge/Chrome-New_Tab_Extension-4285F4?style=flat-square)](https://chromewebstore.google.com/detail/jbhojlimdiecloljnneefejbpolhnpoi)
 [![X](https://img.shields.io/badge/X-@spelltip-000000?style=flat-square)](https://x.com/spelltip)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
@@ -17,7 +17,7 @@
 Install the full suite or pick individual craft skills with the [Agent Skills CLI](https://skills.sh):
 
 ```bash
-# Install all 47 skills (master router + 46 specialized craft skills)
+# Install all 48 skills (master router + 47 specialized craft skills)
 npx skills add SpellTip/skills
 
 # Install only the master router + codebase craft auditor
@@ -65,7 +65,7 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 
 ---
 
-## Complete Skill Catalog (47 Skills)
+## Complete Skill Catalog (48 Skills)
 
 ### Master Router & Auditor (1)
 
@@ -109,7 +109,7 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 | [`stick-to-bottom-scroll`](./skills/stick-to-bottom-scroll/SKILL.md) | **Stick-to-Bottom Scroll**<br/><sub>智能贴底滚动</sub> | Generates a zero-hijack Stick-to-Bottom Scroll hook with ResizeObserver tracking, programmatic-scroll guard, and Jump-to-Latest state. | [Live Demo](https://spelltip.com/en/spell/stick-to-bottom-scroll) |
 | [`streaming-markdown-stabilizer`](./skills/streaming-markdown-stabilizer/SKILL.md) | **Streaming Markdown Stabilizer**<br/><sub>流式 Markdown 稳态渲染</sub> | Generates a zero-dependency Streaming Markdown Stabilizer that virtually closes dangling ** / ` / ``` tokens and splits memoizable blocks. | [Live Demo](https://spelltip.com/en/spell/streaming-markdown-stabilizer) |
 
-### CH. III · Game Feel · 游戏手感 (12)
+### CH. III · Game Feel · 游戏手感 (13)
 
 | Skill | Term | Executable Capability | Interactive Sandbox |
 | :--- | :--- | :--- | :--- |
@@ -125,6 +125,7 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 | [`sprite-stacking`](./skills/sprite-stacking/SKILL.md) | **Sprite Stacking**<br/><sub>精灵堆叠</sub> | Generates a complete Canvas 2D pseudo-3D Sprite Stacking renderer (vertical layer offset + per-slice rotation + nearest-neighbor crispness) and starter SVG slice sheets. | [Live Demo](https://spelltip.com/en/spell/sprite-stacking) |
 | [`frame-rate-independent-damping`](./skills/frame-rate-independent-damping/SKILL.md) | **Frame-Rate-Independent Damping**<br/><sub>帧率无关指数阻尼</sub> | Solves exact frame-rate-independent exponential decay constants (λ = ln(2) / halfLife), compares 30/60/120/144 FPS step factors, and exports TS / Unity C# / Godot. | [Live Demo](https://spelltip.com/en/spell/frame-rate-independent-damping) |
 | [`trauma-based-screen-shake`](./skills/trauma-based-screen-shake/SKILL.md) | **Trauma-Based Screen Shake**<br/><sub>创伤值震屏</sub> | Computes Trauma^2 / Trauma^3 camera shake decay curves and exports smooth 1D Perlin noise screen shake implementations for TS, Unity C#, and Godot. | [Live Demo](https://spelltip.com/en/spell/trauma-based-screen-shake) |
+| [`particle-burst`](./skills/particle-burst/SKILL.md) | **Particle Burst**<br/><sub>粒子迸发</sub> | Calibrates zero-GC fixed-capacity ring-buffer particle pools and generates surface-normal directional burst emitters with exponential drag and gravity for TS, Unity C#, and Godot. | [Live Demo](https://spelltip.com/en/spell/particle-burst) |
 
 ### CH. IV · Architecture · 前端架构 (2)
 
@@ -160,7 +161,7 @@ SpellTip/skills/
     ├── squircle/                        # SKILL.md + scripts/generate.mjs + references/spec.md
     ├── progressive-blur/
     ├── spring-overshoot/
-    └── ... (46 total specialized skills, 1:1 synced with spelltip.com)
+    └── ... (47 total specialized skills, 1:1 synced with spelltip.com)
 ```
 
 ---
