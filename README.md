@@ -2,10 +2,10 @@
 
 > **Name the effect once, compute the exact math, and ship on the first try.**
 >
-> **中文简介**：[SpellTip](https://spelltip.com/zh) 官方 Agent Skills 仓库。遵循开放的 Agent Skills 规范，面向各类 AI 编程 Agent 与命令行助手，收录 **47 个独立可安装的专业工程与设计技能 + 1 个总控路由与代码体检技能（共 48 个 Skills）**。每个 Skill 不只是提示词，而是内置**零依赖可执行的 Node.js 脚本**（超椭圆路径/SVG 滤镜/弹簧物理求解/游戏运动学公式/薄膜干涉光学谱/静态代码体检等），让 AI 直接算准参数并产出生产级代码。
+> **中文简介**：[SpellTip](https://spelltip.com/zh) 官方 Agent Skills 仓库。遵循开放的 Agent Skills 规范，面向各类 AI 编程 Agent 与命令行助手，收录 **55 个独立可安装的专业工程与设计技能 + 1 个总控路由与代码体检技能（共 56 个 Skills）**。每个 Skill 不只是提示词，而是内置**零依赖可执行的 Node.js 脚本**（超椭圆路径/SVG 滤镜/弹簧物理求解/游戏运动学公式/薄膜干涉光学谱/静态代码体检等），让 AI 直接算准参数并产出生产级代码。
 
 [![Website](https://img.shields.io/badge/Website-spelltip.com-D4A359?style=flat-square&logoColor=141413)](https://spelltip.com)
-[![Skills](https://img.shields.io/badge/Agent_Skills-48_Executable-141413?style=flat-square)](./skills)
+[![Skills](https://img.shields.io/badge/Agent_Skills-56_Executable-141413?style=flat-square)](./skills)
 [![Chrome Extension](https://img.shields.io/badge/Chrome-New_Tab_Extension-4285F4?style=flat-square)](https://chromewebstore.google.com/detail/jbhojlimdiecloljnneefejbpolhnpoi)
 [![X](https://img.shields.io/badge/X-@spelltip-000000?style=flat-square)](https://x.com/spelltip)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
@@ -17,7 +17,7 @@
 Install the full suite or pick individual craft skills with the [Agent Skills CLI](https://skills.sh):
 
 ```bash
-# Install all 48 skills (master router + 47 specialized craft skills)
+# Install all 56 skills (master router + 55 specialized craft skills)
 npx skills add SpellTip/skills
 
 # Install only the master router + codebase craft auditor
@@ -65,7 +65,7 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 
 ---
 
-## Complete Skill Catalog (48 Skills)
+## Complete Skill Catalog (56 Skills)
 
 ### Master Router & Auditor (1)
 
@@ -73,7 +73,7 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 | :--- | :--- | :--- |
 | [`spelltip`](./skills/spelltip/SKILL.md) | **Master Craft Router & Static Auditor** | `scripts/lookup.mjs` (EN/ZH/JA symptom search) · `scripts/audit.mjs` (codebase polish scanner) |
 
-### CH. I · Visual Craft · 视觉工艺 (15)
+### CH. I · Visual Craft · 视觉工艺 (18)
 
 | Skill | Term | Executable Capability | Interactive Sandbox |
 | :--- | :--- | :--- | :--- |
@@ -92,8 +92,11 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 | [`text-wrap-balance`](./skills/text-wrap-balance/SKILL.md) | **CSS Text-Wrap Balance**<br/><sub>标题均衡换行</sub> | Emits production CSS & Tailwind v4 text-wrap: balance (headings) and text-wrap: pretty (body copy) typography rules with optimal ch measure. | [Live Demo](https://spelltip.com/en/spell/text-wrap-balance) |
 | [`film-grain`](./skills/film-grain/SKILL.md) | **Film Grain**<br/><sub>胶片颗粒</sub> | Generates zero-dependency inline SVG feTurbulence monochrome film grain overlays in CSS and Tailwind CSS v4 to break 8-bit gradient banding. | [Live Demo](https://spelltip.com/en/spell/film-grain) |
 | [`floyd-steinberg-dithering`](./skills/floyd-steinberg-dithering/SKILL.md) | **Floyd–Steinberg Dithering**<br/><sub>误差扩散抖动</sub> | Emits serpentine Floyd–Steinberg 1-bit error-diffusion algorithms (7/16, 3/16, 5/16, 1/16) in TypeScript and generates sample 1-bit gradient SVGs. | [Live Demo](https://spelltip.com/en/spell/floyd-steinberg-dithering) |
+| [`layered-soft-shadows`](./skills/layered-soft-shadows/SKILL.md) | **Layered Soft Shadows**<br/><sub>多层柔和阴影</sub> | Computes geometrically progressive (2^n) multi-layer tinted CSS box-shadow stacks with tight contact umbra and negative-spread penumbra in CSS, Tailwind v4, and elevation token scales. | [Live Demo](https://spelltip.com/en/spell/layered-soft-shadows) |
+| [`halftone-screening`](./skills/halftone-screening/SKILL.md) | **Halftone Screening**<br/><sub>半调网点</sub> | Generates rotated area-preserving halftone dot screens (r = rMax * sqrt(1 - L)) as vector SVG plates, GLSL smoothstep fragment shaders, and TypeScript Canvas renderers. | [Live Demo](https://spelltip.com/en/spell/halftone-screening) |
+| [`law-of-proximity`](./skills/law-of-proximity/SKILL.md) | **Law of Proximity**<br/><sub>格式塔接近性</sub> | Generates 4px-step tokenized Gestalt spatial systems (CSS variables & Tailwind v4 @theme) enforcing >= 1:3 intra/inter proximity ratios and monotonic nested spacing (intra < inter < pad < outer), plus audits arbitrary spacing tuples for off-grid drift and nesting inversions. | [Live Demo](https://spelltip.com/en/spell/law-of-proximity) |
 
-### CH. II · Interaction Craft · 交互工艺 (11)
+### CH. II · Interaction Craft · 交互工艺 (12)
 
 | Skill | Term | Executable Capability | Interactive Sandbox |
 | :--- | :--- | :--- | :--- |
@@ -108,8 +111,9 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 | [`toast-stacking`](./skills/toast-stacking/SKILL.md) | **Toast Stacking**<br/><sub>深度堆叠通知</sub> | Computes exact 3D depth-scaled toast stack transforms (translateY, scale, opacity, z-index) and hover-expansion CSS + aria-live markup. | [Live Demo](https://spelltip.com/en/spell/toast-stacking) |
 | [`stick-to-bottom-scroll`](./skills/stick-to-bottom-scroll/SKILL.md) | **Stick-to-Bottom Scroll**<br/><sub>智能贴底滚动</sub> | Generates a zero-hijack Stick-to-Bottom Scroll hook with ResizeObserver tracking, programmatic-scroll guard, and Jump-to-Latest state. | [Live Demo](https://spelltip.com/en/spell/stick-to-bottom-scroll) |
 | [`streaming-markdown-stabilizer`](./skills/streaming-markdown-stabilizer/SKILL.md) | **Streaming Markdown Stabilizer**<br/><sub>流式 Markdown 稳态渲染</sub> | Generates a zero-dependency Streaming Markdown Stabilizer that virtually closes dangling ** / ` / ``` tokens and splits memoizable blocks. | [Live Demo](https://spelltip.com/en/spell/streaming-markdown-stabilizer) |
+| [`odometer-roll`](./skills/odometer-roll/SKILL.md) | **Odometer Roll**<br/><sub>里程表滚数</sub> | Computes directional per-column carry/borrow step plans (wrapping 9->0 forward without rewinding) and emits accessible tabular-nums Odometer Roll components in React, CSS, and TypeScript. | [Live Demo](https://spelltip.com/en/spell/odometer-roll) |
 
-### CH. III · Game Feel · 游戏手感 (13)
+### CH. III · Game Feel · 游戏手感 (17)
 
 | Skill | Term | Executable Capability | Interactive Sandbox |
 | :--- | :--- | :--- | :--- |
@@ -126,6 +130,10 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 | [`frame-rate-independent-damping`](./skills/frame-rate-independent-damping/SKILL.md) | **Frame-Rate-Independent Damping**<br/><sub>帧率无关指数阻尼</sub> | Solves exact frame-rate-independent exponential decay constants (λ = ln(2) / halfLife), compares 30/60/120/144 FPS step factors, and exports TS / Unity C# / Godot. | [Live Demo](https://spelltip.com/en/spell/frame-rate-independent-damping) |
 | [`trauma-based-screen-shake`](./skills/trauma-based-screen-shake/SKILL.md) | **Trauma-Based Screen Shake**<br/><sub>创伤值震屏</sub> | Computes Trauma^2 / Trauma^3 camera shake decay curves and exports smooth 1D Perlin noise screen shake implementations for TS, Unity C#, and Godot. | [Live Demo](https://spelltip.com/en/spell/trauma-based-screen-shake) |
 | [`particle-burst`](./skills/particle-burst/SKILL.md) | **Particle Burst**<br/><sub>粒子迸发</sub> | Calibrates zero-GC fixed-capacity ring-buffer particle pools and generates surface-normal directional burst emitters with exponential drag and gravity for TS, Unity C#, and Godot. | [Live Demo](https://spelltip.com/en/spell/particle-burst) |
+| [`smear-frames`](./skills/smear-frames/SKILL.md) | **Smear Frames**<br/><sub>涂抹残影帧</sub> | Computes procedural 1–2 frame polar crescent smear ribbon vertices and angular-velocity triggers for TypeScript Canvas, Unity C#, and Godot 4. | [Live Demo](https://spelltip.com/en/spell/smear-frames) |
+| [`two-bone-inverse-kinematics`](./skills/two-bone-inverse-kinematics/SKILL.md) | **Two-Bone Inverse Kinematics**<br/><sub>双骨反向动力学</sub> | Solves exact O(1) Law of Cosines hip/knee angles, reach clamping, and knee joint coordinates for TypeScript, Unity C#, and Godot 4. | [Live Demo](https://spelltip.com/en/spell/two-bone-inverse-kinematics) |
+| [`apex-hang`](./skills/apex-hang/SKILL.md) | **Apex Hang**<br/><sub>顶点滞空</sub> | Calibrates 3-phase jump gravity (1.0g rise, anti-gravity apex band, snappy fast-fall) and exports TS Canvas, Unity C# (Y-up), and Godot 4 GDScript code. | [Live Demo](https://spelltip.com/en/spell/apex-hang) |
+| [`bitmask-autotiling`](./skills/bitmask-autotiling/SKILL.md) | **Bitmask Autotiling**<br/><sub>位掩码自动拼接</sub> | Generates exact 4-bit (16-tile) or corner-gated 8-bit Blob (47-tile) O(1) TILE_LUT lookup tables and incremental 3x3 neighborhood updaters for TS, Unity C# (Y-up), and Godot 4. | [Live Demo](https://spelltip.com/en/spell/bitmask-autotiling) |
 
 ### CH. IV · Architecture · 前端架构 (2)
 
@@ -161,7 +169,7 @@ SpellTip/skills/
     ├── squircle/                        # SKILL.md + scripts/generate.mjs + references/spec.md
     ├── progressive-blur/
     ├── spring-overshoot/
-    └── ... (47 total specialized skills, 1:1 synced with spelltip.com)
+    └── ... (55 total specialized skills, 1:1 synced with spelltip.com)
 ```
 
 ---

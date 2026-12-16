@@ -1,18 +1,18 @@
 ---
 name: spelltip
-description: "Master engineering craft router and codebase auditor for UI, UX, visual styles, game feel, and frontend architecture (47 executable SpellTip skills). Use when a user describes visual polish, interaction bugs, platformer feel, or aesthetic styles vaguely in English, Chinese, or Japanese, or asks for a UI/UX craft review."
+description: "Master engineering craft router and codebase auditor for UI, UX, visual styles, game feel, and frontend architecture (55 executable SpellTip skills). Use when a user describes visual polish, interaction bugs, platformer feel, or aesthetic styles vaguely in English, Chinese, or Japanese, or asks for a UI/UX craft review."
 license: MIT
 compatibility: "Requires Node.js 18+ to run bundled zero-dependency lookup, audit, and per-spell generator scripts."
 metadata:
   author: SpellTip
-  skills_count: "47"
+  skills_count: "55"
   website: "https://spelltip.com"
   repository: "https://github.com/SpellTip/skills"
 ---
 
 # SpellTip — Master Engineering Craft Router & Auditor
 
-Stop guessing CSS math, spring curves, SVG filters, or platformer kinematics by hand. This umbrella skill routes vague UI, UX, visual style, architecture, and game-feel descriptions to **47 specialized sibling skills**, each backed by a zero-dependency executable CLI generator or static auditor.
+Stop guessing CSS math, spring curves, SVG filters, or platformer kinematics by hand. This umbrella skill routes vague UI, UX, visual style, architecture, and game-feel descriptions to **55 specialized sibling skills**, each backed by a zero-dependency executable CLI generator or static auditor.
 
 ## Progressive Workflow
 
@@ -36,7 +36,7 @@ node scripts/audit.mjs ./src --json
    - Run `node ../<slug>/scripts/generate.mjs --help` (or `audit-and-generate.mjs`) to emit deterministic CSS, SVG filters, physics solvers, game-engine controllers, or audit reports.
    - Or fetch live Markdown specs on demand from `https://spelltip.com/api/spells/<slug>.md`.
 
-## Specialized Sibling Skills (47)
+## Specialized Sibling Skills (55)
 
 ### CH. I · Visual Craft (视觉工艺)
 
@@ -55,6 +55,9 @@ node scripts/audit.mjs ./src --json
 - `text-wrap-balance` — **CSS Text-Wrap Balance** (标题均衡换行): Emits production CSS & Tailwind v4 text-wrap: balance (headings) and text-wrap: pretty (body copy) typography rules with optimal ch measure.
 - `film-grain` — **Film Grain** (胶片颗粒): Generates zero-dependency inline SVG feTurbulence monochrome film grain overlays in CSS and Tailwind CSS v4 to break 8-bit gradient banding.
 - `floyd-steinberg-dithering` — **Floyd–Steinberg Dithering** (误差扩散抖动): Emits serpentine Floyd–Steinberg 1-bit error-diffusion algorithms (7/16, 3/16, 5/16, 1/16) in TypeScript and generates sample 1-bit gradient SVGs.
+- `layered-soft-shadows` — **Layered Soft Shadows** (多层柔和阴影): Computes geometrically progressive (2^n) multi-layer tinted CSS box-shadow stacks with tight contact umbra and negative-spread penumbra in CSS, Tailwind v4, and elevation token scales.
+- `halftone-screening` — **Halftone Screening** (半调网点): Generates rotated area-preserving halftone dot screens (r = rMax * sqrt(1 - L)) as vector SVG plates, GLSL smoothstep fragment shaders, and TypeScript Canvas renderers.
+- `law-of-proximity` — **Law of Proximity** (格式塔接近性): Generates 4px-step tokenized Gestalt spatial systems (CSS variables & Tailwind v4 @theme) enforcing >= 1:3 intra/inter proximity ratios and monotonic nested spacing (intra < inter < pad < outer), plus audits arbitrary spacing tuples for off-grid drift and nesting inversions.
 
 ### CH. II · Interaction Craft (交互工艺)
 
@@ -69,6 +72,7 @@ node scripts/audit.mjs ./src --json
 - `toast-stacking` — **Toast Stacking** (深度堆叠通知): Computes exact 3D depth-scaled toast stack transforms (translateY, scale, opacity, z-index) and hover-expansion CSS + aria-live markup.
 - `stick-to-bottom-scroll` — **Stick-to-Bottom Scroll** (智能贴底滚动): Generates a zero-hijack Stick-to-Bottom Scroll hook with ResizeObserver tracking, programmatic-scroll guard, and Jump-to-Latest state.
 - `streaming-markdown-stabilizer` — **Streaming Markdown Stabilizer** (流式 Markdown 稳态渲染): Generates a zero-dependency Streaming Markdown Stabilizer that virtually closes dangling ** / ` / ``` tokens and splits memoizable blocks.
+- `odometer-roll` — **Odometer Roll** (里程表滚数): Computes directional per-column carry/borrow step plans (wrapping 9->0 forward without rewinding) and emits accessible tabular-nums Odometer Roll components in React, CSS, and TypeScript.
 
 ### CH. III · Game Feel (游戏手感)
 
@@ -85,6 +89,10 @@ node scripts/audit.mjs ./src --json
 - `frame-rate-independent-damping` — **Frame-Rate-Independent Damping** (帧率无关指数阻尼): Solves exact frame-rate-independent exponential decay constants (λ = ln(2) / halfLife), compares 30/60/120/144 FPS step factors, and exports TS / Unity C# / Godot.
 - `trauma-based-screen-shake` — **Trauma-Based Screen Shake** (创伤值震屏): Computes Trauma^2 / Trauma^3 camera shake decay curves and exports smooth 1D Perlin noise screen shake implementations for TS, Unity C#, and Godot.
 - `particle-burst` — **Particle Burst** (粒子迸发): Calibrates zero-GC fixed-capacity ring-buffer particle pools and generates surface-normal directional burst emitters with exponential drag and gravity for TS, Unity C#, and Godot.
+- `smear-frames` — **Smear Frames** (涂抹残影帧): Computes procedural 1–2 frame polar crescent smear ribbon vertices and angular-velocity triggers for TypeScript Canvas, Unity C#, and Godot 4.
+- `two-bone-inverse-kinematics` — **Two-Bone Inverse Kinematics** (双骨反向动力学): Solves exact O(1) Law of Cosines hip/knee angles, reach clamping, and knee joint coordinates for TypeScript, Unity C#, and Godot 4.
+- `apex-hang` — **Apex Hang** (顶点滞空): Calibrates 3-phase jump gravity (1.0g rise, anti-gravity apex band, snappy fast-fall) and exports TS Canvas, Unity C# (Y-up), and Godot 4 GDScript code.
+- `bitmask-autotiling` — **Bitmask Autotiling** (位掩码自动拼接): Generates exact 4-bit (16-tile) or corner-gated 8-bit Blob (47-tile) O(1) TILE_LUT lookup tables and incremental 3x3 neighborhood updaters for TS, Unity C# (Y-up), and Godot 4.
 
 ### CH. IV · Architecture (前端架构)
 
