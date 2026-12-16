@@ -1,18 +1,18 @@
 ---
 name: spelltip
-description: "Master engineering craft router and codebase auditor for UI, UX, visual styles, game feel, and frontend architecture (55 executable SpellTip skills). Use when a user describes visual polish, interaction bugs, platformer feel, or aesthetic styles vaguely in English, Chinese, or Japanese, or asks for a UI/UX craft review."
+description: "Master engineering craft router and codebase auditor for UI, UX, visual styles, game feel, and frontend architecture (56 executable SpellTip skills). Use when a user describes visual polish, interaction bugs, platformer feel, or aesthetic styles vaguely in English, Chinese, or Japanese, or asks for a UI/UX craft review."
 license: MIT
 compatibility: "Requires Node.js 18+ to run bundled zero-dependency lookup, audit, and per-spell generator scripts."
 metadata:
   author: SpellTip
-  skills_count: "55"
+  skills_count: "56"
   website: "https://spelltip.com"
   repository: "https://github.com/SpellTip/skills"
 ---
 
 # SpellTip — Master Engineering Craft Router & Auditor
 
-Stop guessing CSS math, spring curves, SVG filters, or platformer kinematics by hand. This umbrella skill routes vague UI, UX, visual style, architecture, and game-feel descriptions to **55 specialized sibling skills**, each backed by a zero-dependency executable CLI generator or static auditor.
+Stop guessing CSS math, spring curves, SVG filters, or platformer kinematics by hand. This umbrella skill routes vague UI, UX, visual style, architecture, and game-feel descriptions to **56 specialized sibling skills**, each backed by a zero-dependency executable CLI generator or static auditor.
 
 ## Progressive Workflow
 
@@ -36,7 +36,7 @@ node scripts/audit.mjs ./src --json
    - Run `node ../<slug>/scripts/generate.mjs --help` (or `audit-and-generate.mjs`) to emit deterministic CSS, SVG filters, physics solvers, game-engine controllers, or audit reports.
    - Or fetch live Markdown specs on demand from `https://spelltip.com/api/spells/<slug>.md`.
 
-## Specialized Sibling Skills (55)
+## Specialized Sibling Skills (56)
 
 ### CH. I · Visual Craft (视觉工艺)
 
@@ -58,6 +58,7 @@ node scripts/audit.mjs ./src --json
 - `layered-soft-shadows` — **Layered Soft Shadows** (多层柔和阴影): Computes geometrically progressive (2^n) multi-layer tinted CSS box-shadow stacks with tight contact umbra and negative-spread penumbra in CSS, Tailwind v4, and elevation token scales.
 - `halftone-screening` — **Halftone Screening** (半调网点): Generates rotated area-preserving halftone dot screens (r = rMax * sqrt(1 - L)) as vector SVG plates, GLSL smoothstep fragment shaders, and TypeScript Canvas renderers.
 - `law-of-proximity` — **Law of Proximity** (格式塔接近性): Generates 4px-step tokenized Gestalt spatial systems (CSS variables & Tailwind v4 @theme) enforcing >= 1:3 intra/inter proximity ratios and monotonic nested spacing (intra < inter < pad < outer), plus audits arbitrary spacing tuples for off-grid drift and nesting inversions.
+- `isometric-technical-drawing` — **Isometric Technical Drawing** (等轴测技术制图): Projects 3D prisms, true 1:sqrt(3) isometric cylinders, axis-aligned conduits, and ISO dimension calipers into standalone plain SVG with Painter Algorithm depth sorting, 3-tier ISO 128 line weights, optional Z-axis exploded views, and CSS/data-reactive animation hooks.
 
 ### CH. II · Interaction Craft (交互工艺)
 

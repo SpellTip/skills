@@ -2,10 +2,10 @@
 
 > **Name the effect once, compute the exact math, and ship on the first try.**
 >
-> **中文简介**：[SpellTip](https://spelltip.com/zh) 官方 Agent Skills 仓库。遵循开放的 Agent Skills 规范，面向各类 AI 编程 Agent 与命令行助手，收录 **55 个独立可安装的专业工程与设计技能 + 1 个总控路由与代码体检技能（共 56 个 Skills）**。每个 Skill 不只是提示词，而是内置**零依赖可执行的 Node.js 脚本**（超椭圆路径/SVG 滤镜/弹簧物理求解/游戏运动学公式/薄膜干涉光学谱/静态代码体检等），让 AI 直接算准参数并产出生产级代码。
+> **中文简介**：[SpellTip](https://spelltip.com/zh) 官方 Agent Skills 仓库。遵循开放的 Agent Skills 规范，面向各类 AI 编程 Agent 与命令行助手，收录 **56 个独立可安装的专业工程与设计技能 + 1 个总控路由与代码体检技能（共 57 个 Skills）**。每个 Skill 不只是提示词，而是内置**零依赖可执行的 Node.js 脚本**（超椭圆路径/SVG 滤镜/弹簧物理求解/游戏运动学公式/薄膜干涉光学谱/静态代码体检等），让 AI 直接算准参数并产出生产级代码。
 
 [![Website](https://img.shields.io/badge/Website-spelltip.com-D4A359?style=flat-square&logoColor=141413)](https://spelltip.com)
-[![Skills](https://img.shields.io/badge/Agent_Skills-56_Executable-141413?style=flat-square)](./skills)
+[![Skills](https://img.shields.io/badge/Agent_Skills-57_Executable-141413?style=flat-square)](./skills)
 [![Chrome Extension](https://img.shields.io/badge/Chrome-New_Tab_Extension-4285F4?style=flat-square)](https://chromewebstore.google.com/detail/jbhojlimdiecloljnneefejbpolhnpoi)
 [![X](https://img.shields.io/badge/X-@spelltip-000000?style=flat-square)](https://x.com/spelltip)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
@@ -17,7 +17,7 @@
 Install the full suite or pick individual craft skills with the [Agent Skills CLI](https://skills.sh):
 
 ```bash
-# Install all 56 skills (master router + 55 specialized craft skills)
+# Install all 57 skills (master router + 56 specialized craft skills)
 npx skills add SpellTip/skills
 
 # Install only the master router + codebase craft auditor
@@ -65,7 +65,7 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 
 ---
 
-## Complete Skill Catalog (56 Skills)
+## Complete Skill Catalog (57 Skills)
 
 ### Master Router & Auditor (1)
 
@@ -73,7 +73,7 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 | :--- | :--- | :--- |
 | [`spelltip`](./skills/spelltip/SKILL.md) | **Master Craft Router & Static Auditor** | `scripts/lookup.mjs` (EN/ZH/JA symptom search) · `scripts/audit.mjs` (codebase polish scanner) |
 
-### CH. I · Visual Craft · 视觉工艺 (18)
+### CH. I · Visual Craft · 视觉工艺 (19)
 
 | Skill | Term | Executable Capability | Interactive Sandbox |
 | :--- | :--- | :--- | :--- |
@@ -95,6 +95,7 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 | [`layered-soft-shadows`](./skills/layered-soft-shadows/SKILL.md) | **Layered Soft Shadows**<br/><sub>多层柔和阴影</sub> | Computes geometrically progressive (2^n) multi-layer tinted CSS box-shadow stacks with tight contact umbra and negative-spread penumbra in CSS, Tailwind v4, and elevation token scales. | [Live Demo](https://spelltip.com/en/spell/layered-soft-shadows) |
 | [`halftone-screening`](./skills/halftone-screening/SKILL.md) | **Halftone Screening**<br/><sub>半调网点</sub> | Generates rotated area-preserving halftone dot screens (r = rMax * sqrt(1 - L)) as vector SVG plates, GLSL smoothstep fragment shaders, and TypeScript Canvas renderers. | [Live Demo](https://spelltip.com/en/spell/halftone-screening) |
 | [`law-of-proximity`](./skills/law-of-proximity/SKILL.md) | **Law of Proximity**<br/><sub>格式塔接近性</sub> | Generates 4px-step tokenized Gestalt spatial systems (CSS variables & Tailwind v4 @theme) enforcing >= 1:3 intra/inter proximity ratios and monotonic nested spacing (intra < inter < pad < outer), plus audits arbitrary spacing tuples for off-grid drift and nesting inversions. | [Live Demo](https://spelltip.com/en/spell/law-of-proximity) |
+| [`isometric-technical-drawing`](./skills/isometric-technical-drawing/SKILL.md) | **Isometric Technical Drawing**<br/><sub>等轴测技术制图</sub> | Projects 3D prisms, true 1:sqrt(3) isometric cylinders, axis-aligned conduits, and ISO dimension calipers into standalone plain SVG with Painter Algorithm depth sorting, 3-tier ISO 128 line weights, optional Z-axis exploded views, and CSS/data-reactive animation hooks. | [Live Demo](https://spelltip.com/en/spell/isometric-technical-drawing) |
 
 ### CH. II · Interaction Craft · 交互工艺 (12)
 
@@ -169,7 +170,7 @@ SpellTip/skills/
     ├── squircle/                        # SKILL.md + scripts/generate.mjs + references/spec.md
     ├── progressive-blur/
     ├── spring-overshoot/
-    └── ... (55 total specialized skills, 1:1 synced with spelltip.com)
+    └── ... (56 total specialized skills, 1:1 synced with spelltip.com)
 ```
 
 ---
