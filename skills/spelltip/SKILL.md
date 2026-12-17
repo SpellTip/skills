@@ -1,18 +1,18 @@
 ---
 name: spelltip
-description: "Master engineering craft router and codebase auditor for UI, UX, visual styles, game feel, and frontend architecture (56 executable SpellTip skills). Use when a user describes visual polish, interaction bugs, platformer feel, or aesthetic styles vaguely in English, Chinese, or Japanese, or asks for a UI/UX craft review."
+description: "Master engineering craft router and codebase auditor for UI, UX, visual styles, game feel, and frontend architecture (58 executable SpellTip skills). Use when a user describes visual polish, interaction bugs, platformer feel, or aesthetic styles vaguely in English, Chinese, or Japanese, or asks for a UI/UX craft review."
 license: MIT
 compatibility: "Requires Node.js 18+ to run bundled zero-dependency lookup, audit, and per-spell generator scripts."
 metadata:
   author: SpellTip
-  skills_count: "56"
+  skills_count: "58"
   website: "https://spelltip.com"
   repository: "https://github.com/SpellTip/skills"
 ---
 
 # SpellTip — Master Engineering Craft Router & Auditor
 
-Stop guessing CSS math, spring curves, SVG filters, or platformer kinematics by hand. This umbrella skill routes vague UI, UX, visual style, architecture, and game-feel descriptions to **56 specialized sibling skills**, each backed by a zero-dependency executable CLI generator or static auditor.
+Stop guessing CSS math, spring curves, SVG filters, or platformer kinematics by hand. This umbrella skill routes vague UI, UX, visual style, architecture, and game-feel descriptions to **58 specialized sibling skills**, each backed by a zero-dependency executable CLI generator or static auditor.
 
 ## Progressive Workflow
 
@@ -36,7 +36,7 @@ node scripts/audit.mjs ./src --json
    - Run `node ../<slug>/scripts/generate.mjs --help` (or `audit-and-generate.mjs`) to emit deterministic CSS, SVG filters, physics solvers, game-engine controllers, or audit reports.
    - Or fetch live Markdown specs on demand from `https://spelltip.com/api/spells/<slug>.md`.
 
-## Specialized Sibling Skills (56)
+## Specialized Sibling Skills (58)
 
 ### CH. I · Visual Craft (视觉工艺)
 
@@ -94,6 +94,8 @@ node scripts/audit.mjs ./src --json
 - `two-bone-inverse-kinematics` — **Two-Bone Inverse Kinematics** (双骨反向动力学): Solves exact O(1) Law of Cosines hip/knee angles, reach clamping, and knee joint coordinates for TypeScript, Unity C#, and Godot 4.
 - `apex-hang` — **Apex Hang** (顶点滞空): Calibrates 3-phase jump gravity (1.0g rise, anti-gravity apex band, snappy fast-fall) and exports TS Canvas, Unity C# (Y-up), and Godot 4 GDScript code.
 - `bitmask-autotiling` — **Bitmask Autotiling** (位掩码自动拼接): Generates exact 4-bit (16-tile) or corner-gated 8-bit Blob (47-tile) O(1) TILE_LUT lookup tables and incremental 3x3 neighborhood updaters for TS, Unity C# (Y-up), and Godot 4.
+- `greedy-meshing` — **Greedy Meshing** (贪婪网格合并): Runs real 6-axis Naive Face Culling vs. Greedy Meshing on architectural/parametric voxel chunks, verifies exact surface-area conservation, and generates production Three.js TS, Unity C#, and Godot 4 mesh builders.
+- `voxel-dda-raycasting` — **Voxel DDA Raycasting** (体素 DDA 光线步进): Executes real 3D Amanatides & Woo Voxel DDA traversal vs. naive fixed-step raymarching to detect thin-wall leaks, exact face normals, and step counts, and emits production TS, GLSL, WGSL, and Unity C# voxel DDA raycasters.
 
 ### CH. IV · Architecture (前端架构)
 
