@@ -5,14 +5,14 @@
     "url": "https://github.com/SpellTip"
   },
   "metadata": {
-    "description": "Executable UI, UX, visual style, game feel, and frontend architecture craft skills (59 skills with zero-dependency CLI generators and static auditors).",
+    "description": "Executable UI, UX, visual style, game feel, and frontend architecture craft skills (60 skills with zero-dependency CLI generators and static auditors).",
     "version": "1.0.0",
     "homepage": "https://spelltip.com"
   },
   "plugins": [
     {
       "name": "spelltip",
-      "description": "Complete SpellTip craft suite: 1 master router/auditor + 58 specialized executable skills synced 1:1 with spelltip.com.",
+      "description": "Complete SpellTip craft suite: 1 master router/auditor + 59 specialized executable skills synced 1:1 with spelltip.com.",
       "source": "./",
       "strict": false,
       "skills": [
@@ -67,6 +67,7 @@
         "./skills/bitmask-autotiling",
         "./skills/greedy-meshing",
         "./skills/voxel-dda-raycasting",
+        "./skills/voxelization",
         "./skills/unidirectional-data-flow",
         "./skills/url-as-state",
         "./skills/neo-brutalism",

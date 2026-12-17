@@ -1,7 +1,7 @@
 {
   "name": "SpellTip/skills",
   "website": "https://spelltip.com",
-  "totalSkills": 59,
+  "totalSkills": 60,
   "umbrellaSkill": "spelltip",
   "spells": [
     {
@@ -2048,6 +2048,50 @@
         "ボクセル ハードシャドウ",
         "ボクセル ピッキング",
         "高速ボクセル交差判定"
+      ]
+    },
+    {
+      "id": "voxelization",
+      "no": "140",
+      "title": "Voxelization",
+      "zhSubtitle": "体素化",
+      "jaSubtitle": "ボクセル化",
+      "chapter": "game-feel",
+      "chapterLabel": "CH. III · Game Feel",
+      "chapterLabelZh": "游戏手感",
+      "tagline": "2D stacked layers tearing at low angles and burning GPU draw calls? Tell AI to bake them with Voxelization.",
+      "zhTagline": "2D 切片堆叠不仅侧看露缝，还白白消耗十几倍绘制开销？告诉 AI 做体素化（Voxelization），烘焙成单一立体 3D 网格。",
+      "normalPrompt": "Convert this stacked 2D pixel slice sprite into a single baked 3D voxel mesh so it has solid 3D walls with zero tilt gaps, real 3D lighting, hidden interior faces removed, and renders in 1 draw call instead of 12 stacked layers.",
+      "zhNormalPrompt": "把这套由十几层 2D 切片堆叠出来的模型体素化烘焙成一个完整的 3D 体素网格，消除低角度侧看露缝，自动剔除内部看不见的废面，把十几次绘制压缩成 1 次绘制，并加上立体 3D 光影和车灯发光效果。",
+      "capability": "voxel-mesh-baker",
+      "capabilitySummary": "Bakes 2D stacked pixel slices (coupe/keep/ship) or Wavefront .obj meshes into a single 6-neighbor hidden-face-culled 3D voxel mesh, benchmarking draw-call (-92%) and overdraw reductions while exporting TS/Three.js, Unity C#, Godot GDScript, or baked .obj geometry.",
+      "script": "skills/voxelization/scripts/generate.mjs",
+      "demoUrl": "https://spelltip.com/en/spell/voxelization",
+      "demoUrlZh": "https://spelltip.com/zh/spell/voxelization",
+      "apiMdUrl": "https://spelltip.com/api/spells/voxelization.md",
+      "tags": [
+        "voxelization",
+        "2d slices to 3d voxel",
+        "sprite stack to 3d mesh",
+        "reduce draw calls",
+        "eliminate overdraw",
+        "hidden face culling",
+        "voxel baking",
+        "3d voxel mesh",
+        "体素化",
+        "2D切片转3D体素",
+        "精灵堆叠优化",
+        "降低DrawCall",
+        "消除过度绘制",
+        "隐藏面剔除",
+        "体素烘焙",
+        "ボクセル化",
+        "2Dスライス3D化",
+        "スプライトスタッキング最適化",
+        "ドローコール削減",
+        "オーバードロー削減",
+        "隠面カリング",
+        "ボクセルベイク"
       ]
     },
     {

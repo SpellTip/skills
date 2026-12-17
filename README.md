@@ -2,10 +2,10 @@
 
 > **Name the effect once, compute the exact math, and ship on the first try.**
 >
-> **中文简介**：[SpellTip](https://spelltip.com/zh) 官方 Agent Skills 仓库。遵循开放的 Agent Skills 规范，面向各类 AI 编程 Agent 与命令行助手，收录 **58 个独立可安装的专业工程与设计技能 + 1 个总控路由与代码体检技能（共 59 个 Skills）**。每个 Skill 不只是提示词，而是内置**零依赖可执行的 Node.js 脚本**（超椭圆路径/SVG 滤镜/弹簧物理求解/游戏运动学公式/薄膜干涉光学谱/静态代码体检等），让 AI 直接算准参数并产出生产级代码。
+> **中文简介**：[SpellTip](https://spelltip.com/zh) 官方 Agent Skills 仓库。遵循开放的 Agent Skills 规范，面向各类 AI 编程 Agent 与命令行助手，收录 **59 个独立可安装的专业工程与设计技能 + 1 个总控路由与代码体检技能（共 60 个 Skills）**。每个 Skill 不只是提示词，而是内置**零依赖可执行的 Node.js 脚本**（超椭圆路径/SVG 滤镜/弹簧物理求解/游戏运动学公式/薄膜干涉光学谱/静态代码体检等），让 AI 直接算准参数并产出生产级代码。
 
 [![Website](https://img.shields.io/badge/Website-spelltip.com-D4A359?style=flat-square&logoColor=141413)](https://spelltip.com)
-[![Skills](https://img.shields.io/badge/Agent_Skills-59_Executable-141413?style=flat-square)](./skills)
+[![Skills](https://img.shields.io/badge/Agent_Skills-60_Executable-141413?style=flat-square)](./skills)
 [![Chrome Extension](https://img.shields.io/badge/Chrome-New_Tab_Extension-4285F4?style=flat-square)](https://chromewebstore.google.com/detail/jbhojlimdiecloljnneefejbpolhnpoi)
 [![X](https://img.shields.io/badge/X-@spelltip-000000?style=flat-square)](https://x.com/spelltip)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
@@ -17,7 +17,7 @@
 Install the full suite or pick individual craft skills with the [Agent Skills CLI](https://skills.sh):
 
 ```bash
-# Install all 59 skills (master router + 58 specialized craft skills)
+# Install all 60 skills (master router + 59 specialized craft skills)
 npx skills add SpellTip/skills
 
 # Install only the master router + codebase craft auditor
@@ -65,7 +65,7 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 
 ---
 
-## Complete Skill Catalog (59 Skills)
+## Complete Skill Catalog (60 Skills)
 
 ### Master Router & Auditor (1)
 
@@ -114,7 +114,7 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 | [`streaming-markdown-stabilizer`](./skills/streaming-markdown-stabilizer/SKILL.md) | **Streaming Markdown Stabilizer**<br/><sub>流式 Markdown 稳态渲染</sub> | Generates a zero-dependency Streaming Markdown Stabilizer that virtually closes dangling ** / ` / ``` tokens and splits memoizable blocks. | [Live Demo](https://spelltip.com/en/spell/streaming-markdown-stabilizer) |
 | [`odometer-roll`](./skills/odometer-roll/SKILL.md) | **Odometer Roll**<br/><sub>里程表滚数</sub> | Computes directional per-column carry/borrow step plans (wrapping 9->0 forward without rewinding) and emits accessible tabular-nums Odometer Roll components in React, CSS, and TypeScript. | [Live Demo](https://spelltip.com/en/spell/odometer-roll) |
 
-### CH. III · Game Feel · 游戏手感 (19)
+### CH. III · Game Feel · 游戏手感 (20)
 
 | Skill | Term | Executable Capability | Interactive Sandbox |
 | :--- | :--- | :--- | :--- |
@@ -137,6 +137,7 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 | [`bitmask-autotiling`](./skills/bitmask-autotiling/SKILL.md) | **Bitmask Autotiling**<br/><sub>位掩码自动拼接</sub> | Generates exact 4-bit (16-tile) or corner-gated 8-bit Blob (47-tile) O(1) TILE_LUT lookup tables and incremental 3x3 neighborhood updaters for TS, Unity C# (Y-up), and Godot 4. | [Live Demo](https://spelltip.com/en/spell/bitmask-autotiling) |
 | [`greedy-meshing`](./skills/greedy-meshing/SKILL.md) | **Greedy Meshing**<br/><sub>贪婪网格合并</sub> | Runs real 6-axis Naive Face Culling vs. Greedy Meshing on architectural/parametric voxel chunks, verifies exact surface-area conservation, and generates production Three.js TS, Unity C#, and Godot 4 mesh builders. | [Live Demo](https://spelltip.com/en/spell/greedy-meshing) |
 | [`voxel-dda-raycasting`](./skills/voxel-dda-raycasting/SKILL.md) | **Voxel DDA Raycasting**<br/><sub>体素 DDA 光线步进</sub> | Executes real 3D Amanatides & Woo Voxel DDA traversal vs. naive fixed-step raymarching to detect thin-wall leaks, exact face normals, and step counts, and emits production TS, GLSL, WGSL, and Unity C# voxel DDA raycasters. | [Live Demo](https://spelltip.com/en/spell/voxel-dda-raycasting) |
+| [`voxelization`](./skills/voxelization/SKILL.md) | **Voxelization**<br/><sub>体素化</sub> | Bakes 2D stacked pixel slices (coupe/keep/ship) or Wavefront .obj meshes into a single 6-neighbor hidden-face-culled 3D voxel mesh, benchmarking draw-call (-92%) and overdraw reductions while exporting TS/Three.js, Unity C#, Godot GDScript, or baked .obj geometry. | [Live Demo](https://spelltip.com/en/spell/voxelization) |
 
 ### CH. IV · Architecture · 前端架构 (2)
 
@@ -172,7 +173,7 @@ SpellTip/skills/
     ├── squircle/                        # SKILL.md + scripts/generate.mjs + references/spec.md
     ├── progressive-blur/
     ├── spring-overshoot/
-    └── ... (58 total specialized skills, 1:1 synced with spelltip.com)
+    └── ... (59 total specialized skills, 1:1 synced with spelltip.com)
 ```
 
 ---
