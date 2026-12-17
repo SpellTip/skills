@@ -29,9 +29,9 @@ Render this architecture/hardware schematic as a plain-SVG Isometric Technical D
 
 ## Behavioral Diff (CAST: OFF -> ON)
 
-- **Test Scenario**: Drag horizontally across the stage to vary live load from 32% to 94%, then click or press Space to toggle the Z-axis exploded view.
-- **CAST: OFF (Default Failure)**: A flat 2D box elevation with uniform 1px strokes, zero spatial depth, no hidden construction lines, and static bars.
-- **CAST: ON (With Isometric Technical Drawing)**: True 30° plain-SVG isometric projection with 3-tier ISO line weights, 1:√3 cylinder ellipses, dashed hidden edges, live Z-height calipers, animated conduit pulses, and smooth Z-axis wafer explosion.
+- **Test Scenario**: Drag across the stage to orbit yaw and pitch (or pick ISO 30° / TOP / REAR), then click, scrub the slider, or press Space to explode the 14-part camera assembly.
+- **CAST: OFF (Default Failure)**: A flat 2D front elevation with uniform 1px strokes, zero spatial depth, no shading or hatching, and no hidden construction edges.
+- **CAST: ON (With Isometric Technical Drawing)**: True 30° plain-SVG orthographic CAD projection of a 14-part industrial rangefinder camera with 3-tier ISO line weights, analytical cylinder ellipses, dashed X-Ray edges, 360° orbit, and coaxial exploded teardown.
 
 ## Engineering Notes
 
