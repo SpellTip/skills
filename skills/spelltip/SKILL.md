@@ -1,18 +1,18 @@
 ---
 name: spelltip
-description: "Master engineering craft router and codebase auditor for UI, UX, visual styles, game feel, and frontend architecture (59 executable SpellTip skills). Use when a user describes visual polish, interaction bugs, platformer feel, or aesthetic styles vaguely in English, Chinese, or Japanese, or asks for a UI/UX craft review."
+description: "Master engineering craft router and codebase auditor for UI, UX, visual styles, game feel, and frontend architecture (64 executable SpellTip skills). Use when a user describes visual polish, interaction bugs, platformer feel, or aesthetic styles vaguely in English, Chinese, or Japanese, or asks for a UI/UX craft review."
 license: MIT
 compatibility: "Requires Node.js 18+ to run bundled zero-dependency lookup, audit, and per-spell generator scripts."
 metadata:
   author: SpellTip
-  skills_count: "59"
+  skills_count: "64"
   website: "https://spelltip.com"
   repository: "https://github.com/SpellTip/skills"
 ---
 
 # SpellTip — Master Engineering Craft Router & Auditor
 
-Stop guessing CSS math, spring curves, SVG filters, or platformer kinematics by hand. This umbrella skill routes vague UI, UX, visual style, architecture, and game-feel descriptions to **59 specialized sibling skills**, each backed by a zero-dependency executable CLI generator or static auditor.
+Stop guessing CSS math, spring curves, SVG filters, or platformer kinematics by hand. This umbrella skill routes vague UI, UX, visual style, architecture, and game-feel descriptions to **64 specialized sibling skills**, each backed by a zero-dependency executable CLI generator or static auditor.
 
 ## Progressive Workflow
 
@@ -36,7 +36,7 @@ node scripts/audit.mjs ./src --json
    - Run `node ../<slug>/scripts/generate.mjs --help` (or `audit-and-generate.mjs`) to emit deterministic CSS, SVG filters, physics solvers, game-engine controllers, or audit reports.
    - Or fetch live Markdown specs on demand from `https://spelltip.com/api/spells/<slug>.md`.
 
-## Specialized Sibling Skills (59)
+## Specialized Sibling Skills (64)
 
 ### CH. I · Visual Craft (视觉工艺)
 
@@ -111,6 +111,14 @@ node scripts/audit.mjs ./src --json
 - `retro-terminal` — **Retro Terminal** (复古终端): Generates authentic phosphor CRT palettes (amber P3, green P1, ice phosphor), GPU-cheap scanline overlays, bloom glows, and reduced-motion flicker guards.
 - `glassmorphism` — **Glassmorphism** (毛玻璃拟态): Generates calibrated frosted Glassmorphism CSS (directional translucent gradient + backdrop-filter blur/saturate + top specular rim + @supports fallback).
 - `liquid-glass` — **Liquid Glass** (液态玻璃): Generates optical Liquid Glass CSS + SVG feTurbulence/feDisplacementMap refraction filters + Fresnel dual-rim specular highlights with automatic Safari/Firefox fallback.
+
+### CH. VI · Video & Motion (视频动效)
+
+- `kinetic-typography` — **Kinetic Typography** (动态排版快剪): Computes exact BPM-locked Remotion <Sequence> frame schedules, masked baseline reveal spring configs, polarity-inversion cut indices, and typography tokens.
+- `saas-3d-camera-pan` — **SaaS 3D Camera Pan** (产品界面 3D 运镜): Solves exact Remotion 3D camera-rig translateX/translateY focus compensation, safe-margin bounds, and cubic-Bezier virtual cursor paths for zoomed SaaS UI demos.
+- `vox-explainer` — **Vox Explainer** (杂志拼贴解说风): Generates deterministic 12fps Posterize-Time step formulas, 3-frame Boiling Line SVG path offsets, Vox newsprint/highlighter palettes with contrast verification, and clip-path wipe timing.
+- `3b1b-blackboard` — **3B1B Blackboard** (黑板数学推演风): Outputs verified Manim/3Blue1Brown semantic color tokens, strictly non-overlapping write->morph->highlight frame schedules, and smooth SVG stroke-dashoffset formulas.
+- `data-storytelling` — **Data Storytelling** (动态数据叙事): Normalizes chart series, calculates 4-frame staggered spring entrances, injects an explicit 24-frame Dramatic Hold at the inflection point, and computes safe Callout Pin coordinates.
 
 ## Live Ecosystem Links
 
