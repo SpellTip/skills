@@ -37,12 +37,111 @@ Implement Stick-to-Bottom Scroll for the streaming chat container: track isPinne
 
 In LLM chat interfaces and live log tailers, naively calling `scrollTop = scrollHeight` on every streamed chunk creates an infuriating tug-of-war: the instant a reader scrolls upward to inspect earlier code, the very next token yanks them back to the bottom. **Stick-to-Bottom Scroll** keeps the viewport pinned *only* while the user is already anchored near the bottom and yields control the millisecond they scroll away.
 
-### Engineering Mechanics
+## How do you build stick-to-bottom scroll in an AI chat without hijacking user scroll?
 
-1. Track a single boolean `isPinned` updated on user scroll/wheel/touch events: `distanceFromBottom = scrollHeight - scrollTop - clientHeight`; stay pinned only when `distanceFromBottom <= 24px`.
-2. **Distinguish programmatic from user scrolls**: guard auto-scroll updates (or observe `wheel` / `pointerdown` upward intent) so container height growth never triggers a false unpin—and user upward scrolls detach in `0ms`.
-3. When detached (`!isPinned`) while tokens keep streaming, never touch `scrollTop`; surface a subtle **`↓ Jump to latest`** pill with an unread indicator so the user re-engages on their own terms.
-4. Pair with CSS `overflow-anchor: auto` and observe content growth via `ResizeObserver` on the inner transcript wrapper rather than relying only on React message array length.
+Implement a **3-state machine (`pinned` → `detached` → `jumping`)** governed by a **`24px` bottom threshold**, **`0ms` detach on upward user input**, and a **`ResizeObserver`** on the inner transcript container:
+
+1. **`24px` bottom threshold**: Compute `distanceFromBottom = scrollHeight - scrollTop - clientHeight`. Stay in `pinned` only while `distanceFromBottom <= 24px`—wide enough to absorb sub-pixel rounding and wrapped lines, tight enough to yield immediately.
+2. **`0ms` upward detach with programmatic write guard**: Listen to passive `wheel` (`deltaY < 0`) and `touchmove` so upward scrolling flips the mode to `detached` before the next token arrives, while a `writingRef` guard prevents programmatic `scrollTo` calls from triggering a false unpin.
+3. **`Jump to latest` state machine**: While `detached`, never mutate `scrollTop`; show a floating **`↓ Jump to latest`** pill. Clicking it enters `jumping` (smooth-scrolling down without letting intermediate scroll events re-detach) and returns to `pinned` upon arrival.
+4. **Observe height growth via `ResizeObserver`**: Pair with CSS `overflow-anchor: auto` and observe the inner transcript wrapper rather than `useEffect([messages.length])` so wrapped tokens, code highlighting, and expanding tool cards stay anchored.
+
+```tsx
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+type ScrollMode = 'pinned' | 'detached' | 'jumping';
+const PIN_THRESHOLD_PX = 24;
+
+export function useStickToBottom<T extends HTMLElement, C extends HTMLElement>() {
+  const scrollerRef = useRef<T | null>(null);
+  const contentRef = useRef<C | null>(null);
+  const modeRef = useRef<ScrollMode>('pinned');
+  const writingRef = useRef(false);
+  const jumpTimerRef = useRef<number | null>(null);
+  const [showJumpPill, setShowJumpPill] = useState(false);
+
+  const isNearBottom = (el: HTMLElement) =>
+    el.scrollHeight - el.scrollTop - el.clientHeight <= PIN_THRESHOLD_PX;
+
+  const cancelJump = useCallback(() => {
+    if (jumpTimerRef.current !== null) {
+      window.clearTimeout(jumpTimerRef.current);
+      jumpTimerRef.current = null;
+    }
+  }, []);
+
+  const pinToBottom = useCallback((behavior: ScrollBehavior = 'auto') => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    writingRef.current = true;
+    el.scrollTo({ top: el.scrollHeight, behavior });
+    requestAnimationFrame(() => {
+      writingRef.current = false;
+    });
+  }, []);
+
+  useEffect(() => {
+    const el = scrollerRef.current;
+    const content = contentRef.current;
+    if (!el || !content) return;
+
+    const detachNow = () => {
+      cancelJump();
+      modeRef.current = 'detached';
+      setShowJumpPill(true);
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (e.deltaY < 0) detachNow();
+    };
+    const onTouchMove = () => {
+      if (!isNearBottom(el)) detachNow();
+    };
+    const onScroll = () => {
+      if (writingRef.current) return;
+      if (isNearBottom(el)) {
+        cancelJump();
+        modeRef.current = 'pinned';
+        setShowJumpPill(false);
+      } else if (modeRef.current !== 'jumping') {
+        modeRef.current = 'detached';
+        setShowJumpPill(true);
+      }
+    };
+
+    const ro = new ResizeObserver(() => {
+      if (modeRef.current === 'pinned') pinToBottom('auto');
+    });
+    ro.observe(content);
+
+    el.addEventListener('wheel', onWheel, { passive: true });
+    el.addEventListener('touchmove', onTouchMove, { passive: true });
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      cancelJump();
+      ro.disconnect();
+      el.removeEventListener('wheel', onWheel);
+      el.removeEventListener('touchmove', onTouchMove);
+      el.removeEventListener('scroll', onScroll);
+    };
+  }, [cancelJump, pinToBottom]);
+
+  const jumpToLatest = useCallback(() => {
+    cancelJump();
+    modeRef.current = 'jumping';
+    setShowJumpPill(false);
+    pinToBottom('smooth');
+    jumpTimerRef.current = window.setTimeout(() => {
+      jumpTimerRef.current = null;
+      const el = scrollerRef.current;
+      if (modeRef.current === 'jumping' && el && isNearBottom(el)) {
+        modeRef.current = 'pinned';
+      }
+    }, 320);
+  }, [cancelJump, pinToBottom]);
+
+  return { scrollerRef, contentRef, showJumpPill, jumpToLatest };
+}
+```
 
 ## Symptom Triggers & Multilingual Aliases
 

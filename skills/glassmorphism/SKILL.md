@@ -1,6 +1,6 @@
 ---
 name: glassmorphism
-description: "Craft crisp, readable frosted Glassmorphism surfaces with directional translucent fill, boosted backdrop saturation, specular rim lighting, and graceful fallback when backdrop-filter is unavailable. Includes an executable Node.js script (scripts/generate.mjs) for deterministic computation/generation. Triggers: frosted glass, translucent card, backdrop blur, apple vision ui, 毛玻璃, 毛玻璃拟态, 毛玻璃质感."
+description: "Craft crisp, readable frosted Glassmorphism surfaces with directional translucent fill, boosted backdrop saturation, specular rim lighting, and graceful fallback when backdrop-filter is unavailable. Includes an executable Node.js script (scripts/generate.mjs) for deterministic computation/generation. Triggers: frosted glass, translucent card, backdrop blur, apple vision ui, 毛玻璃, 毛玻璃效果 CSS, 毛玻璃拟态."
 license: MIT
 compatibility: "Requires Node.js 18+ to run bundled zero-dependency ESM scripts."
 metadata:

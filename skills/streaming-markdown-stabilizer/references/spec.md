@@ -37,12 +37,78 @@ Implement a Streaming Markdown Stabilizer: split incoming LLM text into memoized
 
 Feeding a partial LLM token stream straight into a standard Markdown parser causes constant visual flicker: unclosed `**bold`, dangling backticks, and open ```ts fences render as raw literal punctuation until the closing token arrives—at which moment the entire paragraph snaps into a styled block and causes violent layout shift. A **Streaming Markdown Stabilizer** virtually terminates open delimiters and memoizes completed blocks so streaming text reads like calm typeset prose.
 
-### Engineering Mechanics
+## How do you stop streaming Markdown code blocks and bold text from flickering?
 
-1. **Block-level memoization**: split the stream at settled block boundaries (`\n\n` outside open fences) so finished paragraphs and code blocks render once and never re-parse on subsequent tokens.
-2. **Virtual delimiter closure**: on the single active tail block, detect unclosed inline tokens (`**`, `*`, `\``, incomplete `[label](url`) and unclosed ``` code fences, appending synthetic closing markers strictly for the AST parse pass.
-3. **Reserve structural shells early**: the instant ```lang\n appears, mount the styled code-block container with fixed header height and minimum body line-height so closing the fence produces `CLS = 0.00`.
-4. **Coalesce paint cadence**: buffer micro-token chunks to `requestAnimationFrame` (or 30–50ms batches) so high-speed models never saturate main-thread DOM reconciliation.
+Run a pure **pre-parse closure pass** on the single active tail block—closing **half-open code fences (` ``` `)** and dangling inline delimiters (`**`, `` ` ``, incomplete `[label](url`) strictly for rendering—while keeping the stored raw stream untouched and memoizing every settled block above it:
+
+1. **Close half-open code fences before AST parsing**: Count fence lines (`/^\s*```/gm`). Whenever the count is odd, append `\n` + three backticks before parsing so the styled code container mounts on the very first line with `CLS = 0.00`.
+2. **Close dangling inline tokens**: Outside fenced blocks, append a closing backtick or `**` whenever the count is odd, and hide incomplete trailing `[label](url` fragments until `)` arrives.
+3. **Block-level memoization**: Split the stream at blank lines (`\n\n`) outside open fences and wrap finished blocks in `React.memo` so earlier paragraphs and code blocks never re-parse on subsequent tokens.
+4. **Coalesce paint cadence**: Buffer high-speed token chunks to `requestAnimationFrame` (or 30–50ms batches) to keep main-thread reconciliation smooth.
+
+````tsx
+import { memo, useMemo } from 'react';
+import Markdown from 'react-markdown';
+
+export function stabilizeStreamingMarkdown(raw: string): string {
+  const fenceMatches = raw.match(/^\s*```/gm) ?? [];
+  if (fenceMatches.length % 2 === 1) {
+    return raw + '\n```';
+  }
+
+  let tail = raw;
+  const outsideFences = tail.replace(/```[\s\S]*?```/g, '').replace(/\\./g, '');
+  const hasOpenInlineCode = ((outsideFences.match(/`/g) ?? []).length) % 2 === 1;
+  if (hasOpenInlineCode) {
+    tail += '`';
+  }
+  const outsideCode = (hasOpenInlineCode ? outsideFences + '`' : outsideFences).replace(/`[^`]*`/g, '');
+  if (((outsideCode.match(/\*\*/g) ?? []).length) % 2 === 1) {
+    tail += '**';
+  }
+  return tail.replace(/\[([^\]]+)\]\([^)]*$/, '$1');
+}
+
+function splitSafeBlocks(markdown: string): string[] {
+  if (/^\s*\[[^\]]+\]:\s+\S/m.test(markdown)) return [markdown];
+  const lines = markdown.split('\n');
+  const blocks: string[] = [];
+  let buf: string[] = [];
+  let inFence = false;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i]!;
+    const next = lines[i + 1] ?? '';
+    if (/^\s*```/.test(line)) inFence = !inFence;
+    const isContinuation = /^(?:\s{2,}|\t|>)/.test(next);
+    if (!inFence && line.trim() === '' && buf.length > 0 && !isContinuation) {
+      blocks.push(buf.join('\n'));
+      buf = [];
+    } else {
+      buf.push(line);
+    }
+  }
+  if (buf.length > 0) blocks.push(buf.join('\n'));
+  return blocks;
+}
+
+const SettledBlock = memo(({ content }: { content: string }) => (
+  <Markdown>{content}</Markdown>
+));
+
+export function StreamingMarkdown({ stream, isStreaming = true }: { stream: string; isStreaming?: boolean }) {
+  const blocks = useMemo(() => splitSafeBlocks(stream), [stream]);
+  const settled = blocks.slice(0, -1);
+  const rawTail = blocks.length > 0 ? blocks[blocks.length - 1]! : '';
+  const activeTail = isStreaming ? stabilizeStreamingMarkdown(rawTail) : rawTail;
+
+  return (
+    <div className="space-y-3">
+      {settled.map((block, i) => <SettledBlock key={i} content={block} />)}
+      {activeTail && <Markdown>{activeTail}</Markdown>}
+    </div>
+  );
+}
+````
 
 ## Symptom Triggers & Multilingual Aliases
 

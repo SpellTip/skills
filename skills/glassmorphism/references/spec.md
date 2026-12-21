@@ -49,4 +49,4 @@ True glassmorphism depends on **four coupled CSS properties** — removing any o
 ## Symptom Triggers & Multilingual Aliases
 
 - **EN**: frosted glass, translucent card, backdrop blur, apple vision ui, floating depth, optical polish, specular border, make cards look modern and layered
-- **ZH**: 毛玻璃、毛玻璃拟态、毛玻璃质感、磨砂玻璃、半透明卡片、背景模糊、高光边框、悬浮卡片层级、浮层挡死背景、想做磨砂玻璃
+- **ZH**: 毛玻璃、毛玻璃效果 CSS、毛玻璃拟态、毛玻璃质感、磨砂玻璃、半透明卡片、背景模糊、高光边框、悬浮卡片层级、浮层挡死背景、想做磨砂玻璃

@@ -1,6 +1,6 @@
 ---
 name: liquid-glass
-description: "Build Apple WWDC-style refractive Liquid Glass pills and floating surfaces using low-blur optical clarity, SVG displacement refraction, Fresnel rim highlights, and cross-browser fallback. Includes an executable Node.js script (scripts/generate.mjs) for deterministic computation/generation. Triggers: liquid glass, apple liquid glass css, ios 26 glass ui, visionos glass material, 液态玻璃, Apple 液态玻璃, iOS 26 玻璃效果."
+description: "Build Apple WWDC-style refractive Liquid Glass pills and floating surfaces using low-blur optical clarity, SVG displacement refraction, Fresnel rim highlights, and cross-browser fallback. Includes an executable Node.js script (scripts/generate.mjs) for deterministic computation/generation. Triggers: liquid glass, apple liquid glass css, ios 26 glass ui, visionos glass material, 液态玻璃, Apple 液态玻璃, 苹果液态玻璃效果."
 license: MIT
 compatibility: "Requires Node.js 18+ to run bundled zero-dependency ESM scripts."
 metadata:

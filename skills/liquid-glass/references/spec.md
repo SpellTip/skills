@@ -44,7 +44,47 @@ Standard Glassmorphism stops at uniform `backdrop-filter: blur()`, which flatten
 3. Render a **dynamic specular Fresnel rim** using layered inset shadows (`inset 0 1px 1px rgba(255,255,255,0.65)`, `inset 0 -1px 2px rgba(255,255,255,0.18)`) plus a directional conical/linear rim highlight that tracks motion.
 4. Reserve Liquid Glass strictly for **floating navigation chrome** (tab pills, control docks, toolbars) — never cover dense reading tables or long body copy in refractive glass.
 
+## What is CSS Liquid Glass browser support in 2026 (and how do you ship a safe fallback)?
+
+Standard frosted glass (`backdrop-filter: blur() saturate()`) works across Chrome, Edge, Safari, and Firefox. However, **SVG edge refraction via `backdrop-filter: url(#feDisplacementMap)` is Chromium-only today**—Safari (including 27.3) and Firefox ignore SVG filter URLs inside `backdrop-filter`. Always ship standard `backdrop-filter` + Fresnel inset highlights as the universal baseline, and layer SVG refraction progressively.
+
+| Capability | Chrome / Edge (2026) | Safari / WebKit (incl. 27.3) | Firefox (2026) |
+| --- | --- | --- | --- |
+| **Frosted base (`backdrop-filter: blur() saturate()`)** | Supported | Supported (keep `-webkit-backdrop-filter`) | Supported |
+| **Edge refraction (`backdrop-filter: url(#feDisplacementMap)`)** | Supported | Ignored — falls back to frosted base | Ignored — falls back to frosted base |
+| **Squircle pill geometry (`corner-shape: squircle`)** | Chrome/Edge 139+ | Safari 27.3+ (Preview) | Falls back to `border-radius` / SVG mask |
+
+```css
+.liquid-glass-pill {
+  background: rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(12px) saturate(185%) contrast(1.06);
+  backdrop-filter: blur(12px) saturate(185%) contrast(1.06);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65), inset 0 -1px 2px rgba(255, 255, 255, 0.18);
+}
+
+@supports (backdrop-filter: url(#liquid-glass-refract)) {
+  .liquid-glass-pill {
+    backdrop-filter: url(#liquid-glass-refract) blur(12px) saturate(185%);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass-pill {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(20, 20, 19, 0.92);
+  }
+}
+```
+
+## Liquid Glass performance guardrails (blur radius, element area, and animation)
+
+- **Keep blur radius modest (`8px–14px`)**: never exceed `24px` on mobile—blur sampling scales quadratically with radius.
+- **Restrict element area**: use Liquid Glass strictly on small floating pills, toolbars, and docks—never full-viewport backdrops or scrolling lists.
+- **Never animate `backdrop-filter: blur()` directly**: animating blur forces per-frame backdrop re-rasterization and tanks frame pacing; animate `transform` and `opacity` instead.
+- **Honor `prefers-reduced-transparency: reduce`**: swap to a clean opaque surface for legibility and battery savings.
+
 ## Symptom Triggers & Multilingual Aliases
 
 - **EN**: liquid glass, apple liquid glass css, ios 26 glass ui, visionos glass material, refractive glass css, fresnel specular glass, feDisplacementMap glass, glassmorphism vs liquid glass
-- **ZH**: 液态玻璃、Apple 液态玻璃、iOS 26 玻璃效果、visionOS 玻璃材质、光学折射玻璃、菲涅尔高光毛玻璃、毛玻璃升级版
+- **ZH**: 液态玻璃、Apple 液态玻璃、苹果液态玻璃效果、液态玻璃效果 skill、iOS 26 玻璃效果、visionOS 玻璃材质、光学折射玻璃、菲涅尔高光毛玻璃、毛玻璃升级版

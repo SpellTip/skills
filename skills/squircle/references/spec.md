@@ -44,6 +44,34 @@ Standard CSS `border-radius` glues a quarter-circle straight onto a flat line �
 3. Use native CSS `corner-shape: squircle` (where supported) with an SVG `clip-path` / precomputed Bézier path fallback for universal crispness on icons, avatars, and cards.
 4. Maintain concentric nesting when placing squircles inside squircles by matching corner smoothing and offsetting inner radius by `padding` (`r_inner = max(0, r_outer - padding)`).
 
+## What is CSS `corner-shape: squircle` browser support in 2026?
+
+Native CSS `corner-shape: squircle` ships in **Chrome / Edge 139+** and landed in **Safari 27.3 (preview / WebKit)**, while **Firefox** ignores the property and falls back cleanly to standard circular `border-radius`. Always keep `border-radius` as the baseline and gate SVG masks inside `@supports not (corner-shape: squircle)`.
+
+| Browser Engine | 2026 Support Status | Production Strategy |
+| --- | --- | --- |
+| **Chrome / Edge 139+** | Native `corner-shape: squircle` & `superellipse()` | Zero-JS native CSS; keeps borders & box-shadows intact |
+| **Safari 27.3+ (Preview / WebKit)** | Native `corner-shape: squircle` added | Progressive enhancement; older Safari uses `border-radius` or `@supports` SVG mask |
+| **Firefox (2026)** | No native `corner-shape` yet | Graceful fallback to `border-radius`, or `@supports not (corner-shape: squircle)` SVG fallback |
+
+```css
+.squircle-card {
+  border-radius: 28px;
+  corner-shape: squircle; /* Chrome/Edge 139+, Safari 27.3+ */
+}
+
+@supports not (corner-shape: squircle) {
+  .squircle-card {
+    clip-path: url(#squircle-clip);
+  }
+}
+```
+
+## Performance guardrails for CSS & SVG squircles
+
+- **Prefer native `corner-shape: squircle`** over SVG `clip-path` on dense card grids—`clip-path` clips outer `box-shadow` and adds mask compositing cost during scroll.
+- **Never animate SVG `clip-path` path coordinates** per frame; animate `transform` and `opacity` instead.
+
 ## Symptom Triggers & Multilingual Aliases
 
 - **EN**: superellipse, ios continuous corners, smooth rounded corners, corner smoothing, curvature continuity, app icon shape
