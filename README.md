@@ -2,10 +2,10 @@
 
 > **Name the effect once, compute the exact math, and ship on the first try.**
 >
-> **中文简介**：[SpellTip](https://spelltip.com/zh) 官方 Agent Skills 仓库。遵循开放的 Agent Skills 规范，面向各类 AI 编程 Agent 与命令行助手，收录 **64 个独立可安装的专业工程与设计技能 + 1 个总控路由与代码体检技能（共 65 个 Skills）**。每个 Skill 不只是提示词，而是内置**零依赖可执行的 Node.js 脚本**（超椭圆路径/SVG 滤镜/弹簧物理求解/游戏运动学公式/薄膜干涉光学谱/静态代码体检等），让 AI 直接算准参数并产出生产级代码。
+> **中文简介**：[SpellTip](https://spelltip.com/zh) 官方 Agent Skills 仓库。遵循开放的 Agent Skills 规范，面向各类 AI 编程 Agent 与命令行助手，收录 **65 个独立可安装的专业工程与设计技能 + 1 个总控路由与代码体检技能（共 66 个 Skills）**。每个 Skill 不只是提示词，而是内置**零依赖可执行的 Node.js 脚本**（超椭圆路径/SVG 滤镜/弹簧物理求解/游戏运动学公式/薄膜干涉光学谱/静态代码体检等），让 AI 直接算准参数并产出生产级代码。
 
 [![Website](https://img.shields.io/badge/Website-spelltip.com-D4A359?style=flat-square&logoColor=141413)](https://spelltip.com)
-[![Skills](https://img.shields.io/badge/Agent_Skills-65_Executable-141413?style=flat-square)](./skills)
+[![Skills](https://img.shields.io/badge/Agent_Skills-66_Executable-141413?style=flat-square)](./skills)
 [![Chrome Extension](https://img.shields.io/badge/Chrome-New_Tab_Extension-4285F4?style=flat-square)](https://chromewebstore.google.com/detail/jbhojlimdiecloljnneefejbpolhnpoi)
 [![X](https://img.shields.io/badge/X-@spelltip-000000?style=flat-square)](https://x.com/spelltip)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
@@ -17,7 +17,7 @@
 Install the full suite or pick individual craft skills with the [Agent Skills CLI](https://skills.sh):
 
 ```bash
-# Install all 65 skills (master router + 64 specialized craft skills)
+# Install all 66 skills (master router + 65 specialized craft skills)
 npx skills add SpellTip/skills
 
 # Install only the master router + codebase craft auditor
@@ -65,7 +65,7 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 
 ---
 
-## Complete Skill Catalog (65 Skills)
+## Complete Skill Catalog (66 Skills)
 
 ### Master Router & Auditor (1)
 
@@ -157,7 +157,7 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 | [`glassmorphism`](./skills/glassmorphism/SKILL.md) | **Glassmorphism**<br/><sub>毛玻璃拟态</sub> | Generates calibrated frosted Glassmorphism CSS (directional translucent gradient + backdrop-filter blur/saturate + top specular rim + @supports fallback). | [Live Demo](https://spelltip.com/en/spell/glassmorphism) |
 | [`liquid-glass`](./skills/liquid-glass/SKILL.md) | **Liquid Glass**<br/><sub>液态玻璃</sub> | Generates optical Liquid Glass CSS + SVG feTurbulence/feDisplacementMap refraction filters + Fresnel dual-rim specular highlights with automatic Safari/Firefox fallback. | [Live Demo](https://spelltip.com/en/spell/liquid-glass) |
 
-### CH. VI · Video & Motion · 视频动效 (5)
+### CH. VI · Video & Motion · 视频动效 (6)
 
 | Skill | Term | Executable Capability | Interactive Sandbox |
 | :--- | :--- | :--- | :--- |
@@ -166,6 +166,7 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 | [`vox-explainer`](./skills/vox-explainer/SKILL.md) | **Vox Explainer**<br/><sub>杂志拼贴解说风</sub> | Generates deterministic 12fps Posterize-Time step formulas, 3-frame Boiling Line SVG path offsets, Vox newsprint/highlighter palettes with contrast verification, and clip-path wipe timing. | [Live Demo](https://spelltip.com/en/spell/vox-explainer) |
 | [`3b1b-blackboard`](./skills/3b1b-blackboard/SKILL.md) | **3B1B Blackboard**<br/><sub>黑板数学推演风</sub> | Outputs verified Manim/3Blue1Brown semantic color tokens, strictly non-overlapping write->morph->highlight frame schedules, and smooth SVG stroke-dashoffset formulas. | [Live Demo](https://spelltip.com/en/spell/3b1b-blackboard) |
 | [`data-storytelling`](./skills/data-storytelling/SKILL.md) | **Data Storytelling**<br/><sub>动态数据叙事</sub> | Normalizes chart series, calculates 4-frame staggered spring entrances, injects an explicit 24-frame Dramatic Hold at the inflection point, and computes safe Callout Pin coordinates. | [Live Demo](https://spelltip.com/en/spell/data-storytelling) |
+| [`match-cut`](./skills/match-cut/SKILL.md) | **Match Cut**<br/><sub>匹配剪辑</sub> | Solves monotonically decelerating Remotion Graphic Match Cut / Logo Match Cut frame schedules, validates 3-color contrast & center-emblem polarity, rotates 24 authentic viral visual archetypes, and synthesizes a full 4-layer cut-locked PCM WAV BGM track (pentatonic marimba + 808 sub-bass + sweeping synth pad + lockup chord). | [Live Demo](https://spelltip.com/en/spell/match-cut) |
 
 ---
 
@@ -183,7 +184,7 @@ SpellTip/skills/
     ├── squircle/                        # SKILL.md + scripts/generate.mjs + references/spec.md
     ├── progressive-blur/
     ├── spring-overshoot/
-    └── ... (64 total specialized skills, 1:1 synced with spelltip.com)
+    └── ... (65 total specialized skills, 1:1 synced with spelltip.com)
 ```
 
 ---

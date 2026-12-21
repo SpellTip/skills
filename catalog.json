@@ -1,7 +1,7 @@
 {
   "name": "SpellTip/skills",
   "website": "https://spelltip.com",
-  "totalSkills": 65,
+  "totalSkills": 66,
   "umbrellaSkill": "spelltip",
   "spells": [
     {
@@ -2653,6 +2653,50 @@
         "Spotify Wrapped風",
         "転換点コールアウト",
         "等幅数字カウンター"
+      ]
+    },
+    {
+      "id": "match-cut",
+      "no": "906",
+      "title": "Match Cut",
+      "zhSubtitle": "匹配剪辑",
+      "jaSubtitle": "マッチカット",
+      "chapter": "video",
+      "chapterLabel": "CH. VI · Video & Motion",
+      "chapterLabelZh": "视频动效",
+      "tagline": "7-second launch teasers feel like sluggish slideshows? Pin the emblem dead-center (50%, 50%), hard-cut across 25 accelerating-to-braking Graphic Match Cut scenes with Bayer dither & silkscreen ink, and score it with cut-locked 4-layer BGM.",
+      "zhTagline": "7 秒产品预告片总像廉价匀速轮播图？把 Logo 死钉画布正中心、25 镜轮盘减速硬切并叠加 Bayer 抖动与 4 轨同步 BGM 的图形匹配剪辑技法，叫 Match Cut。",
+      "normalPrompt": "Make a viral 7-second Remotion Graphic Match Cut / Logo Match Cut brand teaser where the logo stays dead-center across 25 rapidly decelerating 0ms hard cuts with scrolling/rotating Bayer dither & silkscreen scenes and synced 4-layer BGM before typing out the brand name.",
+      "zhNormalPrompt": "帮我用 Remotion 做一个 7 秒高冲击 Match Cut（中心锚点图形匹配剪辑）品牌预告片：Logo 全程死锁画面正中心不变位置，周围背景持续滚动/旋转并融入 Bayer 科技抖动与丝网半调质感，25 镜按轮盘减速曲线 0ms 硬切并同步 4 轨马林巴/808/合成器 BGM，最后逐字打出品牌名。",
+      "capability": "match-cut-roulette-schedule-and-bgm-wav-synthesizer",
+      "capabilitySummary": "Solves monotonically decelerating Remotion Graphic Match Cut / Logo Match Cut frame schedules, validates 3-color contrast & center-emblem polarity, rotates 24 authentic viral visual archetypes, and synthesizes a full 4-layer cut-locked PCM WAV BGM track (pentatonic marimba + 808 sub-bass + sweeping synth pad + lockup chord).",
+      "script": "skills/match-cut/scripts/generate.mjs",
+      "demoUrl": "https://spelltip.com/en/spell/match-cut",
+      "demoUrlZh": "https://spelltip.com/zh/spell/match-cut",
+      "apiMdUrl": "https://spelltip.com/api/spells/match-cut.md",
+      "tags": [
+        "match cut",
+        "graphic match cut",
+        "logo match cut",
+        "match cut montage",
+        "decelerating match cut",
+        "7 second launch video",
+        "logo sting",
+        "remotion match cut",
+        "匹配剪辑",
+        "图形匹配剪辑",
+        "中心锚点快切",
+        "Logo快切",
+        "7秒产品预告片",
+        "品牌快闪视频",
+        "轮盘减速剪辑",
+        "Remotion匹配剪辑",
+        "マッチカット",
+        "グラフィックマッチカット",
+        "ロゴマッチカット",
+        "7秒ローンチ動画",
+        "ブランドフラッシュ",
+        "Remotionティーザー"
       ]
     }
   ]

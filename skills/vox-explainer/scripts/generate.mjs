@@ -70,6 +70,70 @@ function contrastRatio(a, b) {
   return Number(((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)).toFixed(2));
 }
 
+function clampByte(n) {
+  return Math.max(0, Math.min(255, Math.round(n)));
+}
+
+function parseHexRgb(hex) {
+  const clean = String(hex ?? '').replace('#', '').trim();
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return null;
+  return [
+    parseInt(clean.slice(0, 2), 16),
+    parseInt(clean.slice(2, 4), 16),
+    parseInt(clean.slice(4, 6), 16),
+  ];
+}
+
+function rgbToHex(r, g, b) {
+  return '#' + [r, g, b].map((c) => clampByte(c).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+
+function ensureBrandContrast(rawBrandHex, darkHex, lightHex, minRatio = 4.5) {
+  const parsed = parseHexRgb(rawBrandHex);
+  const baseHex = parsed ? rgbToHex(...parsed) : '#2563EB';
+  const baseLight = contrastRatio(baseHex, lightHex);
+  const baseDark = contrastRatio(baseHex, darkHex);
+  const bestBase = Math.max(baseLight, baseDark);
+
+  if (bestBase >= minRatio) {
+    const emblemOnBrand = baseLight >= baseDark ? lightHex : darkHex;
+    return {
+      brandHex: baseHex,
+      adjusted: false,
+      emblemOnBrand,
+      emblemContrast: bestBase,
+      brandVsLightContrast: baseLight,
+      brandVsDarkContrast: baseDark,
+    };
+  }
+
+  // Darken or lighten toward the higher-contrast direction until >= minRatio is met
+  const rgb = parseHexRgb(baseHex) || [37, 99, 235];
+  const darken = baseLight >= baseDark;
+  let adjustedHex = baseHex;
+  for (let step = 1; step <= 20; step += 1) {
+    const t = step / 20;
+    const candidate = darken
+      ? rgbToHex(rgb[0] * (1 - t), rgb[1] * (1 - t), rgb[2] * (1 - t))
+      : rgbToHex(rgb[0] + (255 - rgb[0]) * t, rgb[1] + (255 - rgb[1]) * t, rgb[2] + (255 - rgb[2]) * t);
+    const cLight = contrastRatio(candidate, lightHex);
+    const cDark = contrastRatio(candidate, darkHex);
+    adjustedHex = candidate;
+    if (Math.max(cLight, cDark) >= minRatio) break;
+  }
+  const adjLight = contrastRatio(adjustedHex, lightHex);
+  const adjDark = contrastRatio(adjustedHex, darkHex);
+  const emblemOnBrand = adjLight >= adjDark ? lightHex : darkHex;
+  return {
+    brandHex: adjustedHex,
+    adjusted: true,
+    emblemOnBrand,
+    emblemContrast: Math.max(adjLight, adjDark),
+    brandVsLightContrast: adjLight,
+    brandVsDarkContrast: adjDark,
+  };
+}
+
 function printHelp() {
   console.log(`SpellTip · Vox Explainer (#903)
 
