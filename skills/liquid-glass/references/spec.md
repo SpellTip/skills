@@ -52,7 +52,7 @@ Standard frosted glass (`backdrop-filter: blur() saturate()`) works across Chrom
 | --- | --- | --- | --- |
 | **Frosted base (`backdrop-filter: blur() saturate()`)** | Supported | Supported (keep `-webkit-backdrop-filter`) | Supported |
 | **Edge refraction (`backdrop-filter: url(#feDisplacementMap)`)** | Supported | Ignored — falls back to frosted base | Ignored — falls back to frosted base |
-| **Squircle pill geometry (`corner-shape: squircle`)** | Chrome/Edge 139+ | Safari 27.3+ (GA, 2026-12) | Falls back to `border-radius` / SVG mask |
+| **Squircle pill geometry (`corner-shape: squircle`)** | Chrome/Edge 139+ | Safari 27.3+ (Preview) | Falls back to `border-radius` / SVG mask |
 
 ```css
 .liquid-glass-pill {

@@ -1,18 +1,18 @@
 ---
 name: spelltip
-description: "Master engineering craft router and codebase auditor for UI, UX, visual styles, game feel, and frontend architecture (65 executable SpellTip skills). Use when a user describes visual polish, interaction bugs, platformer feel, or aesthetic styles vaguely in English, Chinese, or Japanese, or asks for a UI/UX craft review."
+description: "Master engineering craft router and codebase auditor for UI, UX, visual styles, game feel, and frontend architecture (67 executable SpellTip skills). Use when a user describes visual polish, interaction bugs, platformer feel, or aesthetic styles vaguely in English, Chinese, or Japanese, or asks for a UI/UX craft review."
 license: MIT
 compatibility: "Requires Node.js 18+ to run bundled zero-dependency lookup, audit, and per-spell generator scripts."
 metadata:
   author: SpellTip
-  skills_count: "65"
+  skills_count: "67"
   website: "https://spelltip.com"
   repository: "https://github.com/SpellTip/skills"
 ---
 
 # SpellTip — Master Engineering Craft Router & Auditor
 
-Stop guessing CSS math, spring curves, SVG filters, or platformer kinematics by hand. This umbrella skill routes vague UI, UX, visual style, architecture, and game-feel descriptions to **65 specialized sibling skills**, each backed by a zero-dependency executable CLI generator or static auditor.
+Stop guessing CSS math, spring curves, SVG filters, or platformer kinematics by hand. This umbrella skill routes vague UI, UX, visual style, architecture, and game-feel descriptions to **67 specialized sibling skills**, each backed by a zero-dependency executable CLI generator or static auditor.
 
 ## Progressive Workflow
 
@@ -36,7 +36,7 @@ node scripts/audit.mjs ./src --json
    - Run `node ../<slug>/scripts/generate.mjs --help` (or `audit-and-generate.mjs`) to emit deterministic CSS, SVG filters, physics solvers, game-engine controllers, or audit reports.
    - Or fetch live Markdown specs on demand from `https://spelltip.com/api/spells/<slug>.md`.
 
-## Specialized Sibling Skills (65)
+## Specialized Sibling Skills (67)
 
 ### CH. I · Visual Craft (视觉工艺)
 
@@ -74,6 +74,7 @@ node scripts/audit.mjs ./src --json
 - `stick-to-bottom-scroll` — **Stick-to-Bottom Scroll** (智能贴底滚动): Generates a zero-hijack Stick-to-Bottom Scroll hook with ResizeObserver tracking, programmatic-scroll guard, and Jump-to-Latest state.
 - `streaming-markdown-stabilizer` — **Streaming Markdown Stabilizer** (流式 Markdown 稳态渲染): Generates a zero-dependency Streaming Markdown Stabilizer that virtually closes dangling ** / ` / ``` tokens and splits memoizable blocks.
 - `odometer-roll` — **Odometer Roll** (里程表滚数): Computes directional per-column carry/borrow step plans (wrapping 9->0 forward without rewinding) and emits accessible tabular-nums Odometer Roll components in React, CSS, and TypeScript.
+- `dither-dissolve` — **Dither Dissolve** (拜耳抖动转场): Generates phase-locked 4×4 Bayer ordered-dither SVG data-URI masks, synchronized frontier pixel spark overlays, CSS steps(N, end) keyframes, and zero-JS React transition wrappers.
 
 ### CH. III · Game Feel (游戏手感)
 
@@ -111,6 +112,7 @@ node scripts/audit.mjs ./src --json
 - `retro-terminal` — **Retro Terminal** (复古终端): Generates authentic phosphor CRT palettes (amber P3, green P1, ice phosphor), GPU-cheap scanline overlays, bloom glows, and reduced-motion flicker guards.
 - `glassmorphism` — **Glassmorphism** (毛玻璃拟态): Generates calibrated frosted Glassmorphism CSS (directional translucent gradient + backdrop-filter blur/saturate + top specular rim + @supports fallback).
 - `liquid-glass` — **Liquid Glass** (液态玻璃): Generates optical Liquid Glass CSS + SVG feTurbulence/feDisplacementMap refraction filters + Fresnel dual-rim specular highlights with automatic Safari/Firefox fallback.
+- `ditherpunk` — **Ditherpunk** (1-Bit 抖动美学): Generates true-binary 1-bit Ditherpunk CSS tokens, SVG Bayer 25%/50%/75% dot-matrix tiles, 50% checkerboard dithered drop shadows, 1-bit pinstripe titlebars, integer-scaled bitmap pixel typography rules, and WCAG contrast verification across Obsidian, Mac 1984, and Playdate presets.
 
 ### CH. VI · Video & Motion (视频动效)
 

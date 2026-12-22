@@ -2,10 +2,10 @@
 
 > **Name the effect once, compute the exact math, and ship on the first try.**
 >
-> **中文简介**：[SpellTip](https://spelltip.com/zh) 官方 Agent Skills 仓库。遵循开放的 Agent Skills 规范，面向各类 AI 编程 Agent 与命令行助手，收录 **65 个独立可安装的专业工程与设计技能 + 1 个总控路由与代码体检技能（共 66 个 Skills）**。每个 Skill 不只是提示词，而是内置**零依赖可执行的 Node.js 脚本**（超椭圆路径/SVG 滤镜/弹簧物理求解/游戏运动学公式/薄膜干涉光学谱/静态代码体检等），让 AI 直接算准参数并产出生产级代码。
+> **中文简介**：[SpellTip](https://spelltip.com/zh) 官方 Agent Skills 仓库。遵循开放的 Agent Skills 规范，面向各类 AI 编程 Agent 与命令行助手，收录 **67 个独立可安装的专业工程与设计技能 + 1 个总控路由与代码体检技能（共 68 个 Skills）**。每个 Skill 不只是提示词，而是内置**零依赖可执行的 Node.js 脚本**（超椭圆路径/SVG 滤镜/弹簧物理求解/游戏运动学公式/薄膜干涉光学谱/静态代码体检等），让 AI 直接算准参数并产出生产级代码。
 
 [![Website](https://img.shields.io/badge/Website-spelltip.com-D4A359?style=flat-square&logoColor=141413)](https://spelltip.com)
-[![Skills](https://img.shields.io/badge/Agent_Skills-66_Executable-141413?style=flat-square)](./skills)
+[![Skills](https://img.shields.io/badge/Agent_Skills-68_Executable-141413?style=flat-square)](./skills)
 [![Chrome Extension](https://img.shields.io/badge/Chrome-New_Tab_Extension-4285F4?style=flat-square)](https://chromewebstore.google.com/detail/jbhojlimdiecloljnneefejbpolhnpoi)
 [![X](https://img.shields.io/badge/X-@spelltip-000000?style=flat-square)](https://x.com/spelltip)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
@@ -17,7 +17,7 @@
 Install the full suite or pick individual craft skills with the [Agent Skills CLI](https://skills.sh):
 
 ```bash
-# Install all 66 skills (master router + 65 specialized craft skills)
+# Install all 68 skills (master router + 67 specialized craft skills)
 npx skills add SpellTip/skills
 
 # Install only the master router + codebase craft auditor
@@ -65,7 +65,7 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 
 ---
 
-## Complete Skill Catalog (66 Skills)
+## Complete Skill Catalog (68 Skills)
 
 ### Master Router & Auditor (1)
 
@@ -97,7 +97,7 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 | [`law-of-proximity`](./skills/law-of-proximity/SKILL.md) | **Law of Proximity**<br/><sub>格式塔接近性</sub> | Generates 4px-step tokenized Gestalt spatial systems (CSS variables & Tailwind v4 @theme) enforcing >= 1:3 intra/inter proximity ratios and monotonic nested spacing (intra < inter < pad < outer), plus audits arbitrary spacing tuples for off-grid drift and nesting inversions. | [Live Demo](https://spelltip.com/en/spell/law-of-proximity) |
 | [`isometric-technical-drawing`](./skills/isometric-technical-drawing/SKILL.md) | **Isometric Technical Drawing**<br/><sub>等轴测技术制图</sub> | Projects 3D prisms, true 1:sqrt(3) isometric cylinders, axis-aligned conduits, and ISO dimension calipers into standalone plain SVG with Painter Algorithm depth sorting, 3-tier ISO 128 line weights, optional Z-axis exploded views, and CSS/data-reactive animation hooks. | [Live Demo](https://spelltip.com/en/spell/isometric-technical-drawing) |
 
-### CH. II · Interaction Craft · 交互工艺 (12)
+### CH. II · Interaction Craft · 交互工艺 (13)
 
 | Skill | Term | Executable Capability | Interactive Sandbox |
 | :--- | :--- | :--- | :--- |
@@ -113,6 +113,7 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 | [`stick-to-bottom-scroll`](./skills/stick-to-bottom-scroll/SKILL.md) | **Stick-to-Bottom Scroll**<br/><sub>智能贴底滚动</sub> | Generates a zero-hijack Stick-to-Bottom Scroll hook with ResizeObserver tracking, programmatic-scroll guard, and Jump-to-Latest state. | [Live Demo](https://spelltip.com/en/spell/stick-to-bottom-scroll) |
 | [`streaming-markdown-stabilizer`](./skills/streaming-markdown-stabilizer/SKILL.md) | **Streaming Markdown Stabilizer**<br/><sub>流式 Markdown 稳态渲染</sub> | Generates a zero-dependency Streaming Markdown Stabilizer that virtually closes dangling ** / ` / ``` tokens and splits memoizable blocks. | [Live Demo](https://spelltip.com/en/spell/streaming-markdown-stabilizer) |
 | [`odometer-roll`](./skills/odometer-roll/SKILL.md) | **Odometer Roll**<br/><sub>里程表滚数</sub> | Computes directional per-column carry/borrow step plans (wrapping 9->0 forward without rewinding) and emits accessible tabular-nums Odometer Roll components in React, CSS, and TypeScript. | [Live Demo](https://spelltip.com/en/spell/odometer-roll) |
+| [`dither-dissolve`](./skills/dither-dissolve/SKILL.md) | **Dither Dissolve**<br/><sub>拜耳抖动转场</sub> | Generates phase-locked 4×4 Bayer ordered-dither SVG data-URI masks, synchronized frontier pixel spark overlays, CSS steps(N, end) keyframes, and zero-JS React transition wrappers. | [Live Demo](https://spelltip.com/en/spell/dither-dissolve) |
 
 ### CH. III · Game Feel · 游戏手感 (20)
 
@@ -146,7 +147,7 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 | [`unidirectional-data-flow`](./skills/unidirectional-data-flow/SKILL.md) | **Unidirectional Data Flow**<br/><sub>单向数据流</sub> | Audits React/TS codebases for bidirectional useEffect state-sync loops and scaffolds strict Action -> Pure Reducer -> Derived Selectors modules. | [Live Demo](https://spelltip.com/en/spell/unidirectional-data-flow) |
 | [`url-as-state`](./skills/url-as-state/SKILL.md) | **URL as State**<br/><sub>URL 即状态</sub> | Compiles a concise field schema into a type-safe URLSearchParams parser/serializer with default-omission, validation, and pushState/replaceState policies. | [Live Demo](https://spelltip.com/en/spell/url-as-state) |
 
-### CH. V · Visual Styles · 视觉风格 (6)
+### CH. V · Visual Styles · 视觉风格 (7)
 
 | Skill | Term | Executable Capability | Interactive Sandbox |
 | :--- | :--- | :--- | :--- |
@@ -156,6 +157,7 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 | [`retro-terminal`](./skills/retro-terminal/SKILL.md) | **Retro Terminal**<br/><sub>复古终端</sub> | Generates authentic phosphor CRT palettes (amber P3, green P1, ice phosphor), GPU-cheap scanline overlays, bloom glows, and reduced-motion flicker guards. | [Live Demo](https://spelltip.com/en/spell/retro-terminal) |
 | [`glassmorphism`](./skills/glassmorphism/SKILL.md) | **Glassmorphism**<br/><sub>毛玻璃拟态</sub> | Generates calibrated frosted Glassmorphism CSS (directional translucent gradient + backdrop-filter blur/saturate + top specular rim + @supports fallback). | [Live Demo](https://spelltip.com/en/spell/glassmorphism) |
 | [`liquid-glass`](./skills/liquid-glass/SKILL.md) | **Liquid Glass**<br/><sub>液态玻璃</sub> | Generates optical Liquid Glass CSS + SVG feTurbulence/feDisplacementMap refraction filters + Fresnel dual-rim specular highlights with automatic Safari/Firefox fallback. | [Live Demo](https://spelltip.com/en/spell/liquid-glass) |
+| [`ditherpunk`](./skills/ditherpunk/SKILL.md) | **Ditherpunk**<br/><sub>1-Bit 抖动美学</sub> | Generates true-binary 1-bit Ditherpunk CSS tokens, SVG Bayer 25%/50%/75% dot-matrix tiles, 50% checkerboard dithered drop shadows, 1-bit pinstripe titlebars, integer-scaled bitmap pixel typography rules, and WCAG contrast verification across Obsidian, Mac 1984, and Playdate presets. | [Live Demo](https://spelltip.com/en/spell/ditherpunk) |
 
 ### CH. VI · Video & Motion · 视频动效 (6)
 
@@ -184,7 +186,7 @@ SpellTip/skills/
     ├── squircle/                        # SKILL.md + scripts/generate.mjs + references/spec.md
     ├── progressive-blur/
     ├── spring-overshoot/
-    └── ... (65 total specialized skills, 1:1 synced with spelltip.com)
+    └── ... (67 total specialized skills, 1:1 synced with spelltip.com)
 ```
 
 ---
