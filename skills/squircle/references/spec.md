@@ -46,25 +46,35 @@ Standard CSS `border-radius` glues a quarter-circle straight onto a flat line �
 
 ## What is CSS `corner-shape: squircle` browser support in 2026?
 
-Native CSS `corner-shape: squircle` ships in **Chrome / Edge 139+** and landed in **Safari 27.3 (preview / WebKit)**, while **Firefox** ignores the property and falls back cleanly to standard circular `border-radius`. Always keep `border-radius` as the baseline and gate SVG masks inside `@supports not (corner-shape: squircle)`.
+Native CSS `corner-shape: squircle` ships in **Chrome / Edge 139+** and **Safari 27.3 GA (released 2026-12-14)** (~**72.8% global caniuse coverage** as of Dec 2026), while **Firefox** ignores the property and falls back cleanly to standard circular `border-radius`. Because a squircle hugs the outer edges more tightly than a circular arc, scale `border-radius` by **~1.8×** inside `@supports (corner-shape: squircle)` and optionally gate SVG masks inside `@supports not (corner-shape: squircle)`.
 
 | Browser Engine | 2026 Support Status | Production Strategy |
 | --- | --- | --- |
-| **Chrome / Edge 139+** | Native `corner-shape: squircle` & `superellipse()` | Zero-JS native CSS; keeps borders & box-shadows intact |
-| **Safari 27.3+ (Preview / WebKit)** | Native `corner-shape: squircle` added | Progressive enhancement; older Safari uses `border-radius` or `@supports` SVG mask |
+| **Chrome / Edge 139+** | Native `corner-shape: squircle` & `superellipse()` | Zero-JS native CSS + ~1.8× radius compensation; keeps borders & box-shadows intact |
+| **Safari 27.3+ (GA, 2026-12-14)** | Full native `corner-shape: squircle` support | Progressive enhancement; older Safari uses `border-radius` or `@supports` SVG mask |
 | **Firefox (2026)** | No native `corner-shape` yet | Graceful fallback to `border-radius`, or `@supports not (corner-shape: squircle)` SVG fallback |
 
 ```css
 .squircle-card {
-  border-radius: 28px;
-  corner-shape: squircle; /* Chrome/Edge 139+, Safari 27.3+ */
+  border-radius: 24px;
 }
 
-@supports not (corner-shape: squircle) {
+@supports (corner-shape: squircle) {
   .squircle-card {
-    clip-path: url(#squircle-clip);
+    border-radius: calc(24px * 1.8); /* ~1.8× optical compensation */
+    corner-shape: squircle; /* Chrome/Edge 139+, Safari 27.3 GA */
   }
 }
+
+/* Optional exact-parity SVG mask fallback for icons/avatars (clips outer box-shadow) */
+/*
+@supports not (corner-shape: squircle) {
+  .squircle-card {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23000' d='M50 0C88 0 100 12 100 50C100 88 88 100 50 100C12 100 0 88 0 50C0 12 12 0 50 0Z'/%3E%3C/svg%3E");
+    mask-size: 100% 100%;
+  }
+}
+*/
 ```
 
 ## Performance guardrails for CSS & SVG squircles
