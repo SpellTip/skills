@@ -2,10 +2,10 @@
 
 > **Name the effect once, compute the exact math, and ship on the first try.**
 >
-> **中文简介**：[SpellTip](https://spelltip.com/zh) 官方 Agent Skills 仓库。遵循开放的 Agent Skills 规范，面向各类 AI 编程 Agent 与命令行助手，收录 **67 个独立可安装的专业工程与设计技能 + 1 个总控路由与代码体检技能（共 68 个 Skills）**。每个 Skill 不只是提示词，而是内置**零依赖可执行的 Node.js 脚本**（超椭圆路径/SVG 滤镜/弹簧物理求解/游戏运动学公式/薄膜干涉光学谱/静态代码体检等），让 AI 直接算准参数并产出生产级代码。
+> **中文简介**：[SpellTip](https://spelltip.com/zh) 官方 Agent Skills 仓库。遵循开放的 Agent Skills 规范，面向各类 AI 编程 Agent 与命令行助手，收录 **68 个独立可安装的专业工程与设计技能 + 1 个总控路由与代码体检技能（共 69 个 Skills）**。每个 Skill 不只是提示词，而是内置**零依赖可执行的 Node.js 脚本**（超椭圆路径/SVG 滤镜/弹簧物理求解/游戏运动学公式/薄膜干涉光学谱/静态代码体检等），让 AI 直接算准参数并产出生产级代码。
 
 [![Website](https://img.shields.io/badge/Website-spelltip.com-D4A359?style=flat-square&logoColor=141413)](https://spelltip.com)
-[![Skills](https://img.shields.io/badge/Agent_Skills-68_Executable-141413?style=flat-square)](./skills)
+[![Skills](https://img.shields.io/badge/Agent_Skills-69_Executable-141413?style=flat-square)](./skills)
 [![Chrome Extension](https://img.shields.io/badge/Chrome-New_Tab_Extension-4285F4?style=flat-square)](https://chromewebstore.google.com/detail/jbhojlimdiecloljnneefejbpolhnpoi)
 [![X](https://img.shields.io/badge/X-@spelltip-000000?style=flat-square)](https://x.com/spelltip)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](./LICENSE)
@@ -17,7 +17,7 @@
 Install the full suite or pick individual craft skills with the [Agent Skills CLI](https://skills.sh):
 
 ```bash
-# Install all 68 skills (master router + 67 specialized craft skills)
+# Install all 69 skills (master router + 68 specialized craft skills)
 npx skills add SpellTip/skills
 
 # Install only the master router + codebase craft auditor
@@ -65,7 +65,7 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 
 ---
 
-## Complete Skill Catalog (68 Skills)
+## Complete Skill Catalog (69 Skills)
 
 ### Master Router & Auditor (1)
 
@@ -115,7 +115,7 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 | [`odometer-roll`](./skills/odometer-roll/SKILL.md) | **Odometer Roll**<br/><sub>里程表滚数</sub> | Computes directional per-column carry/borrow step plans (wrapping 9->0 forward without rewinding) and emits accessible tabular-nums Odometer Roll components in React, CSS, and TypeScript. | [Live Demo](https://spelltip.com/en/spell/odometer-roll) |
 | [`dither-dissolve`](./skills/dither-dissolve/SKILL.md) | **Dither Dissolve**<br/><sub>拜耳抖动转场</sub> | Generates phase-locked 4×4 Bayer ordered-dither SVG data-URI masks, synchronized frontier pixel spark overlays, CSS steps(N, end) keyframes, and zero-JS React transition wrappers. | [Live Demo](https://spelltip.com/en/spell/dither-dissolve) |
 
-### CH. III · Game Feel · 游戏手感 (20)
+### CH. III · Game Feel · 游戏手感 (21)
 
 | Skill | Term | Executable Capability | Interactive Sandbox |
 | :--- | :--- | :--- | :--- |
@@ -139,6 +139,7 @@ node skills/variable-jump-height/scripts/generate.mjs --max-height 128 --min-hei
 | [`greedy-meshing`](./skills/greedy-meshing/SKILL.md) | **Greedy Meshing**<br/><sub>贪婪网格合并</sub> | Runs real 6-axis Naive Face Culling vs. Greedy Meshing on architectural/parametric voxel chunks, verifies exact surface-area conservation, and generates production Three.js TS, Unity C#, and Godot 4 mesh builders. | [Live Demo](https://spelltip.com/en/spell/greedy-meshing) |
 | [`voxel-dda-raycasting`](./skills/voxel-dda-raycasting/SKILL.md) | **Voxel DDA Raycasting**<br/><sub>体素 DDA 光线步进</sub> | Executes real 3D Amanatides & Woo Voxel DDA traversal vs. naive fixed-step raymarching to detect thin-wall leaks, exact face normals, and step counts, and emits production TS, GLSL, WGSL, and Unity C# voxel DDA raycasters. | [Live Demo](https://spelltip.com/en/spell/voxel-dda-raycasting) |
 | [`voxelization`](./skills/voxelization/SKILL.md) | **Voxelization**<br/><sub>体素化</sub> | Bakes 2D stacked pixel slices (coupe/keep/ship) or Wavefront .obj meshes into a single 6-neighbor hidden-face-culled 3D voxel mesh, benchmarking draw-call (-92%) and overdraw reductions while exporting TS/Three.js, Unity C#, Godot GDScript, or baked .obj geometry. | [Live Demo](https://spelltip.com/en/spell/voxelization) |
+| [`isometric-pixel-art`](./skills/isometric-pixel-art/SKILL.md) | **Isometric Pixel Art**<br/><sub>等距像素画</sub> | Audits 2:1 dimetric pixel edges vs. 30° floating-point jaggies, computes exact integer projection, inverse mouse-picking & Painter Algorithm sort order, and exports TypeScript/Canvas, Unity C#, Godot GDScript, or crisp pixel-art SVG dioramas. | [Live Demo](https://spelltip.com/en/spell/isometric-pixel-art) |
 
 ### CH. IV · Architecture · 前端架构 (2)
 
@@ -186,7 +187,7 @@ SpellTip/skills/
     ├── squircle/                        # SKILL.md + scripts/generate.mjs + references/spec.md
     ├── progressive-blur/
     ├── spring-overshoot/
-    └── ... (67 total specialized skills, 1:1 synced with spelltip.com)
+    └── ... (68 total specialized skills, 1:1 synced with spelltip.com)
 ```
 
 ---
